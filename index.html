@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Suyash Jain Singhvi · Builds things that move, think &amp; fly</title>
+<meta name="description" content="Suyash Jain Singhvi — Project Manager at NewSpace Research and Technologies, Bangalore. DGCA Authorised Remote Pilot &amp; Drone Instructor, Small &amp; Medium Class UAVs. UAV manufacturing, defence surveillance, aerial mapping and agricultural drone operations.">
+<meta name="theme-color" content="#04050b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suyash Jain Singhvi · Builds things that move, think &amp; fly">
+<meta property="og:description" content="Project Manager at NewSpace Research and Technologies, Bangalore. DGCA Authorised Remote Pilot &amp; Instructor. Surveillance, mapping and agricultural drones — designed, built, flight-tested and flown across India.">
+<meta property="og:image" content="https://suyash.pro/assets/web/og.jpg">
+<meta property="og:url" content="https://suyash.pro/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304050b'/%3E%3Cg fill='%238ae8ff'%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%238ae8ff' stroke-width='1.6'/%3E%3Ccircle cx='24' cy='8' r='4' fill='none' stroke='%238ae8ff' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='24' r='4' fill='none' stroke='%238ae8ff' stroke-width='1.6'/%3E%3Ccircle cx='24' cy='24' r='4' fill='none' stroke='%238ae8ff' stroke-width='1.6'/%3E%3Crect x='13' y='12' width='6' height='8' rx='2'/%3E%3C/g%3E%3Cpath d='M10.5 10.5l3 3M21.5 10.5l-3 3M10.5 21.5l3-3M21.5 21.5l-3-3' stroke='%238ae8ff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/web/apple-touch-icon.png">
+<link rel="canonical" href="https://suyash.pro/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Suyash Jain Singhvi","url":"https://suyash.pro/","image":"https://suyash.pro/assets/web/portrait.webp","jobTitle":"Project Manager","worksFor":{"@type":"Organization","name":"NewSpace Research and Technologies"},"description":"Project Manager at NewSpace Research and Technologies, Bangalore. DGCA Authorised Remote Pilot & Drone Instructor (Small & Medium UAVs).","email":"mailto:sjsuyashjainsinghvi@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressRegion":"Karnataka","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Manipal University Jaipur"},"sameAs":["https://www.linkedin.com/in/suyash-jain-82639132"],"knowsAbout":["UAV manufacturing","Aerial survey and mapping","Agricultural spraying drones","Defence surveillance drones","Drone pilot training","IoT and embedded systems"]}
+</script>
+<link rel="preload" href="assets/fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/js/three.module.min.js">
+<style>
+/* =====================================================================
+   FONTS (self-hosted, OFL) — Doto (dot-matrix display), Geist, Geist Mono
+   ===================================================================== */
+@font-face{font-family:"Doto";src:url(assets/fonts/doto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist";src:url(assets/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(assets/fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* =====================================================================
+   TOKENS
+   ===================================================================== */
+:root{
+  --bg:#04050b; --bg2:#090b17; --ink:#eceef5; --ink2:#c4c9d8; --dim:#8b91a7; --faint:#585e78;
+  --line:rgba(190,200,255,.10); --line2:rgba(190,200,255,.2);
+  --cy:#8ae8ff; --vi:#9d7dff; --mg:#ff6bd6; --am:#ffc46b; --ok:#7dffb0; --rec:#ff4d5e;
+  --grad:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--mg));
+  --px:"Doto",ui-monospace,monospace;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(20px,6vw,100px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease2:cubic-bezier(.7,0,.2,1);
+  --r:18px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{background:transparent;color:var(--ink);font-family:var(--sans);font-weight:350;font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cy);color:var(--bg)}
+::-webkit-scrollbar{width:9px;height:7px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#1c2036;border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:var(--vi)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--cy);outline-offset:4px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[id]{scroll-margin-top:90px}
+
+/* =====================================================================
+   FIXED LAYERS: haze, WebGL canvas, grain, HUD frame
+   ===================================================================== */
+.haze{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 8% 108%,rgba(92,58,230,.42),transparent 70%),
+    radial-gradient(50vw 40vh at 96% -6%,rgba(40,110,255,.20),transparent 70%),
+    radial-gradient(40vw 40vh at 70% 70%,rgba(255,90,200,.06),transparent 70%),
+    var(--bg)}
+/* static star dust: visible when WebGL is unavailable */
+.haze::after{content:"";position:absolute;inset:0;opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 22%,#cfe9ff 50%,transparent 51%),radial-gradient(1px 1px at 72% 38%,#d8ccff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 42% 78%,#bfe8ff 50%,transparent 51%),radial-gradient(1px 1px at 88% 82%,#ffd1f1 50%,transparent 51%),radial-gradient(1px 1px at 28% 58%,#cfe9ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 12%,#e4dcff 50%,transparent 51%);
+  background-size:620px 520px}
+html.gl-on .haze::after{opacity:.18}
+#gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+html.gl-on #gl{opacity:1}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 6s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:89;opacity:.35;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+
+.hud{position:fixed;inset:14px;z-index:70;pointer-events:none}
+.hud i{position:absolute;width:18px;height:18px;border-color:rgba(200,210,255,.28);border-style:solid;border-width:0}
+.hud i:nth-child(1){left:0;top:0;border-left-width:1px;border-top-width:1px}
+.hud i:nth-child(2){right:0;top:0;border-right-width:1px;border-top-width:1px}
+.hud i:nth-child(3){left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
+.hud i:nth-child(4){right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
+.hud-read{position:absolute;bottom:2px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;display:flex;gap:18px;white-space:nowrap}
+.hud-read.l{left:30px}.hud-read.r{right:30px}
+.hud-read b{color:var(--dim);font-weight:400}
+.hud-read .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px;box-shadow:0 0 8px var(--ok);animation:blink 2.2s infinite}
+@keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.25}}
+@media(max-width:900px){.hud{display:none}}
+
+/* =====================================================================
+   BOOT LOADER (only shown when JS runs; auto-hides after 4s regardless)
+   ===================================================================== */
+.boot{display:none}
+.js .boot{display:flex;position:fixed;inset:0;z-index:200;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:bootKill 0s 4.5s forwards}
+@keyframes bootKill{to{visibility:hidden;opacity:0}}
+.boot.out{transition:opacity .5s ease .1s,visibility 0s .6s;opacity:0;visibility:hidden}
+.boot-n{font-family:var(--px);font-weight:900;font-size:clamp(4rem,14vw,9rem);line-height:.9;letter-spacing:.02em;color:var(--ink);text-shadow:0 0 30px rgba(138,232,255,.35)}
+.boot-log{list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;height:1.6em;overflow:hidden;text-align:center}
+.boot-log li{height:1.6em;transition:transform .25s var(--ease)}
+.boot-bar{width:min(320px,70vw);height:2px;background:var(--line);position:relative;overflow:hidden;border-radius:2px}
+.boot-bar i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+
+/* live part callouts on the hero drone */
+.callouts{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0}
+.callouts svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.callouts line{stroke:rgba(138,232,255,.5);stroke-width:1}
+.callouts circle{fill:rgba(4,5,11,.6);stroke:var(--cy);stroke-width:1}
+.co{position:absolute;left:0;top:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;padding:5px 9px;border:1px solid rgba(138,232,255,.22);border-radius:6px;background:rgba(4,5,11,.6)}
+.co b{color:var(--cy);font-weight:400;margin-right:8px}
+@media(max-width:900px){.callouts{display:none}}
+/* pixel wipe canvas (section jumps) */
+#wipe{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
+
+/* =====================================================================
+   CURSOR — drone reticle (fine pointers only)
+   ===================================================================== */
+.reticle{position:fixed;left:0;top:0;z-index:160;pointer-events:none;display:none}
+.has-reticle .reticle{display:block}
+.has-reticle,.has-reticle a,.has-reticle button,.has-reticle [data-cursor]{cursor:none}
+.has-reticle input{cursor:text}
+.r-ring{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:1px solid rgba(138,232,255,.65);border-radius:50%;transition:transform .3s var(--ease),border-color .3s,background .3s,opacity .2s}
+.r-ring::before,.r-ring::after{content:"";position:absolute;background:rgba(138,232,255,.8)}
+.r-ring::before{left:50%;top:-6px;width:1px;height:6px;box-shadow:0 46px 0 rgba(138,232,255,.8)}
+.r-ring::after{top:50%;left:-6px;height:1px;width:6px;box-shadow:46px 0 0 rgba(138,232,255,.8)}
+.r-dot{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.r-lbl{position:absolute;left:24px;top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--cy);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s var(--ease)}
+.reticle.hot .r-ring{transform:scale(1.7) rotate(45deg);background:rgba(138,232,255,.07)}
+.reticle.hot .r-lbl{opacity:1;transform:none}
+.reticle.off{opacity:0}
+
+/* =====================================================================
+   TOP BAR + PILL NAV + MENU
+   ===================================================================== */
+.bar{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad) 0;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,5,11,.92),rgba(4,5,11,.6) 55%,transparent);opacity:0;transition:opacity .5s}
+.scrolled .bar::before{opacity:1}
+.vfoot{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:69;pointer-events:none;background:linear-gradient(0deg,rgba(4,5,11,.85),transparent)}
+@media(max-width:900px){.vfoot{height:50px}}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{font-family:var(--px);font-weight:900;font-size:22px;letter-spacing:.04em;line-height:1;color:var(--ink)}
+.brand-name{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);transition:opacity .4s}
+.scrolled .brand-name{opacity:0}
+.bar-r{display:flex;align-items:center;gap:10px}
+.pill{display:flex;align-items:center;gap:14px;padding:11px 20px;border:1px solid var(--line2);border-radius:99px;background:rgba(6,8,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+.pill a{color:var(--ink2);transition:color .25s;position:relative}
+.pill a:hover,.pill a.on{color:#fff}
+.pill a.on::after{content:"";position:absolute;left:50%;bottom:-7px;width:3px;height:3px;border-radius:50%;background:var(--cy);transform:translateX(-50%);box-shadow:0 0 6px var(--cy)}
+.pill i{width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);position:relative;overflow:hidden}
+.pill i::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:1px;background:var(--cy);animation:pillrun 3.2s var(--ease2) infinite}
+@keyframes pillrun{to{left:100%}}
+.snd{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(6,8,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;gap:2px}
+.snd i{width:2px;height:4px;border-radius:1px;background:var(--dim);transition:background .3s}
+.snd[aria-pressed="true"]{border-color:rgba(138,232,255,.45)}
+.snd[aria-pressed="true"] i{background:var(--cy);animation:eq .9s ease-in-out infinite}
+.snd[aria-pressed="true"] i:nth-child(2){animation-delay:-.3s}.snd[aria-pressed="true"] i:nth-child(3){animation-delay:-.6s}.snd[aria-pressed="true"] i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:15px}}
+.menu-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(6,8,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;gap:0;position:relative}
+.menu-btn span{position:absolute;left:13px;right:13px;height:1px;background:var(--ink);transition:transform .35s var(--ease),top .35s var(--ease)}
+.menu-btn span:nth-child(1){top:17px}.menu-btn span:nth-child(2){top:24px}
+.menu-open .menu-btn span:nth-child(1){top:20.5px;transform:rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){top:20.5px;transform:rotate(-45deg)}
+
+.menu{position:fixed;inset:0;z-index:75;background:rgba(4,5,11,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 60px;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.menu-open .menu{opacity:1;visibility:visible;transition:opacity .4s ease}
+.menu-snap .menu,.menu-snap .menu ol a{transition:none!important}
+.menu ol{list-style:none;counter-reset:mi}
+.menu li{counter-increment:mi;overflow:hidden}
+.menu ol a{display:flex;align-items:baseline;gap:22px;font-family:var(--px);font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,min(5.4vw,7.4vh),4.6rem);line-height:1.04;color:var(--ink2);transform:translateY(105%);transition:transform .6s var(--ease),color .25s}
+.menu ol a::before{content:"0" counter(mi);font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;color:var(--faint);transform:translateY(-1.6em)}
+.menu-open .menu ol a{transform:none}
+.menu ol li:nth-child(2) a{transition-delay:.03s}.menu ol li:nth-child(3) a{transition-delay:.06s}.menu ol li:nth-child(4) a{transition-delay:.09s}.menu ol li:nth-child(5) a{transition-delay:.12s}.menu ol li:nth-child(6) a{transition-delay:.15s}.menu ol li:nth-child(7) a{transition-delay:.18s}.menu ol li:nth-child(8) a{transition-delay:.21s}
+.menu ol a:hover{color:#fff;text-shadow:0 0 24px rgba(138,232,255,.5)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:6vh;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.menu-foot a{transition:color .25s}
+.menu-foot a:hover{color:var(--cy)}
+
+/* =====================================================================
+   SHARED TYPE + UI
+   ===================================================================== */
+.sec{position:relative;padding:20vh var(--pad) 12vh;max-width:1640px;margin:0 auto}
+.kicker{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+.kicker b{color:var(--cy);font-weight:400}
+.kicker::after{content:"";flex:0 0 60px;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.h2{font-family:var(--px);font-weight:900;text-transform:uppercase;font-size:clamp(2.7rem,8.4vw,8.4rem);line-height:.86;letter-spacing:.005em;color:#e7eaf3;text-shadow:0 0 28px rgba(140,200,255,.16)}
+.sec-sub{max-width:52ch;color:var(--dim);margin-top:24px;font-size:1rem}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+em.g{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{position:relative;background:linear-gradient(180deg,rgba(28,34,68,.42),rgba(8,10,22,.62));border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 80px -40px rgba(0,0,0,.9);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.brk{position:relative}
+.brk::before,.brk::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--cy);border-style:solid;opacity:.7;pointer-events:none;z-index:3}
+.brk::before{left:-1px;top:-1px;border-width:1px 0 0 1px;border-top-left-radius:6px}
+.brk::after{right:-1px;bottom:-1px;border-width:0 1px 1px 0;border-bottom-right-radius:6px}
+.tag{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 13px;border:1px solid var(--line2);border-radius:99px;color:var(--ink2);background:rgba(10,12,26,.4);transition:border-color .3s,color .3s,background .3s}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:16px 26px;border:1px solid var(--line2);border-radius:99px;background:rgba(8,10,22,.5);overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad);transform:translateY(102%);transition:transform .45s var(--ease)}
+.btn:hover{color:#05060c;border-color:transparent}
+.btn:hover::before{transform:none}
+.btn .ar{transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+
+/* reveal (fail-safe: only below-fold items are hidden, and only by JS) */
+[data-rv]{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+[data-rv].pre{opacity:0;transform:translateY(40px);filter:blur(6px)}
+
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:0 var(--pad);display:flex;flex-direction:column}
+.hero-in{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);grid-template-rows:1fr auto;gap:5vh 4vw;padding:clamp(110px,19vh,200px) 0 5vh;max-width:1640px;width:100%;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:28px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:blink 2.2s infinite}
+.hed{font-family:var(--px);font-weight:900;text-transform:uppercase;font-size:clamp(2.1rem,6.5vw,7.6rem);line-height:.9;letter-spacing:.005em;color:#e9ecf4;text-shadow:0 0 30px rgba(150,200,255,.22)}
+.hed .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hed .ln>span{display:block}
+.js .hed .ln>span{transform:translateY(110%);animation:hedSafe 0s 5s forwards}
+@keyframes hedSafe{to{transform:none}}
+.ready .hed .ln>span{transform:none;transition:transform 1.1s var(--ease)}
+.ready .hed .ln:nth-child(2)>span{transition-delay:.08s}
+.ready .hed .ln:nth-child(3)>span{transition-delay:.16s}
+.pd{display:inline-block;width:.15em;height:.15em;background:currentColor;margin-left:.07em;vertical-align:baseline;box-shadow:0 0 .3em rgba(138,232,255,.5)}
+.hed .amp{color:transparent;-webkit-text-stroke:1px rgba(220,230,255,.6)}
+.hero-note{grid-column:2;grid-row:1;align-self:end;margin-bottom:2vh}
+.now{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:28px;border:1px solid rgba(125,255,176,.28);border-radius:12px;background:rgba(6,14,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);line-height:1.5;transition:border-color .3s,background .3s}
+.now:hover{border-color:rgba(125,255,176,.65);background:rgba(10,24,22,.6)}
+.now .dot{flex:0 0 7px;width:7px;height:7px;margin-top:4px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:blink 2.2s infinite}
+.now b{display:block;font-weight:500;color:#fff;font-size:11px;letter-spacing:.08em;margin:4px 0 2px}
+.now i{font-style:normal;color:var(--ok)}
+.note-k{font-family:var(--px);font-weight:800;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:14px}
+.note-t{font-family:var(--mono);font-size:11.5px;line-height:1.75;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.note-t b{color:#fff;font-weight:500}
+.seek{grid-column:1;grid-row:2;align-self:end;max-width:400px}
+.seek-q{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.seek ul{list-style:none;display:flex;flex-direction:column;gap:1px;margin-bottom:16px}
+.seek ul a{display:inline-flex;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding:3px 0;transition:color .25s,transform .35s var(--ease)}
+.seek ul a span{color:var(--faint);transition:color .25s}
+.seek ul a:hover{color:#fff;transform:translateX(6px)}
+.seek ul a:hover span{color:var(--cy)}
+.ask{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:99px;padding:5px 6px 5px 18px;background:rgba(8,10,22,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,box-shadow .3s}
+.ask:focus-within{border-color:rgba(138,232,255,.6);box-shadow:0 0 0 4px rgba(138,232,255,.08)}
+.ask input{flex:1;min-width:0;background:none;border:0;outline:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:9px 0}
+.ask input::placeholder{color:var(--dim)}
+.ask button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);color:var(--ink);font-size:14px;transition:background .3s,color .3s}
+.ask button:hover{background:var(--cy);color:var(--bg)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sugg button{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:var(--dim);background:rgba(8,10,22,.4);transition:border-color .25s,color .25s}
+.sugg button:hover{border-color:var(--cy);color:#fff}
+.ans{margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid rgba(138,232,255,.28);background:rgba(6,9,20,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:ansIn .45s var(--ease)}
+@keyframes ansIn{from{opacity:0;transform:translateY(8px)}}
+.ans-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy)}
+.ans-top button{color:var(--dim);font-size:12px;padding:2px 6px}
+.ans-q{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:8px 0 6px}
+.ans-a{font-size:.95rem;line-height:1.55;color:var(--ink);min-height:1.5em}
+.ans-a b{font-weight:500;color:#fff}
+.ans-a a{color:var(--cy);border-bottom:1px solid rgba(138,232,255,.4)}
+.ans-a .caret{display:inline-block;width:.5em;height:1em;background:var(--cy);vertical-align:-2px;margin-left:2px;animation:blink 1s infinite}
+.ans-act{margin-top:12px}
+.cue{grid-column:2;grid-row:2;align-self:end;justify-self:end;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.cue i{width:1px;height:54px;background:var(--line2);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--cy);animation:drip 1.8s var(--ease2) infinite}
+@keyframes drip{to{top:100%}}
+
+/* credential band */
+.band{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(4,5,11,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.band-in{display:flex;width:max-content;animation:band 46s linear infinite}
+.band:hover .band-in{animation-play-state:paused}
+.band-seg{display:flex}
+.band span{display:flex;align-items:center;gap:2.2rem;padding:17px 1.1rem 17px 1.1rem;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.band span::after{content:"";width:5px;height:5px;background:var(--cy);transform:rotate(45deg);box-shadow:0 0 8px var(--cy);margin-left:1.1rem}
+@keyframes band{to{transform:translateX(-50%)}}
+
+/* =====================================================================
+   FLAGSHIPS (missions)
+   ===================================================================== */
+.missions{list-style:none;margin-top:10vh;border-top:1px solid var(--line)}
+.mission{position:relative;display:grid;grid-template-columns:clamp(70px,9vw,140px) minmax(0,1fr) minmax(240px,320px);gap:3vw;padding:9vh 0;border-bottom:1px solid var(--line)}
+.mission::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--grad);transition:width 1.4s var(--ease)}
+.mission.in::before{width:100%}
+.m-idx{font-family:var(--px);font-weight:900;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.85;color:rgba(220,228,255,.22);transition:color .6s}
+.mission.in .m-idx{color:var(--ink)}
+.mission.is-now.in .m-idx{color:var(--ok);text-shadow:0 0 24px rgba(125,255,176,.35)}
+.m-date .live{color:var(--ok)}
+.m-date .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:7px;vertical-align:1px;animation:blink 2.2s infinite}
+.m-org{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;line-height:1.7}
+.m-org b{color:var(--ink2);font-weight:500}
+.m-title{font-family:var(--sans);font-weight:500;font-size:clamp(1.75rem,3.4vw,3.1rem);line-height:1.04;letter-spacing:-.025em;margin-bottom:22px;max-width:20ch}
+.m-title em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-desc{color:var(--ink2);max-width:60ch;font-size:1rem}
+.m-desc b{color:#fff;font-weight:500}
+.mission>*{min-width:0}
+.ticks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px 28px;margin-top:28px;max-width:820px}
+.ticks li{position:relative;padding-left:22px;font-size:.93rem;color:var(--dim)}
+.ticks li::before{content:"";position:absolute;left:0;top:.68em;width:9px;height:1px;background:var(--cy)}
+.ticks li b{color:var(--ink);font-weight:500}
+.m-stat{align-self:start;padding:24px 24px 22px}
+.m-date{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line2);padding-bottom:12px;margin-bottom:18px}
+.m-num{font-family:var(--px);font-weight:900;font-size:clamp(3.4rem,5.6vw,5rem);line-height:.9;color:#fff}
+.m-num sup{font-size:.45em;vertical-align:.9em;color:var(--cy);margin-left:4px}
+.m-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:10px;max-width:24ch}
+.m-cap{font-size:.92rem;color:var(--ink2);margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* =====================================================================
+   FLIGHT PATH timeline + FIELD OF OPERATIONS map
+   ===================================================================== */
+.fp{margin-top:9vh;padding:26px 28px 20px}
+.tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.tl-head h3{font-family:var(--px);font-weight:900;text-transform:uppercase;font-size:1.45rem;color:#fff;letter-spacing:.02em}
+.tl-rows{display:flex;flex-direction:column;gap:9px}
+.tl-row{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:center}
+.tl-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);line-height:1.45}
+.tl-lbl span{display:block;color:var(--faint);font-size:9.5px;letter-spacing:.1em}
+.tl-track{position:relative;height:28px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(190,200,255,.07) 0 1px,transparent 1px calc(100%/7)),rgba(255,255,255,.015)}
+.tl-track::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--now,100%);width:1px;background:rgba(255,77,94,.75);box-shadow:0 0 8px rgba(255,77,94,.8)}
+.tl-bar{position:absolute;top:6px;bottom:6px;min-width:6px;border-radius:5px;background:linear-gradient(90deg,var(--cy),var(--vi));box-shadow:0 0 22px -4px rgba(138,232,255,.65);transform-origin:left;transform:scaleX(0);transition:transform 1.3s var(--ease),filter .3s,box-shadow .3s}
+.tl-bar.live{background:linear-gradient(90deg,var(--ok),var(--cy));animation:liveGlow 1.8s ease-in-out infinite}
+@keyframes liveGlow{0%,100%{box-shadow:0 0 10px -2px rgba(125,255,176,.6)}50%{box-shadow:0 0 26px 2px rgba(125,255,176,.9)}}
+.tl-bar.alt{background:linear-gradient(90deg,var(--vi),var(--mg));box-shadow:0 0 22px -4px rgba(255,107,214,.6)}
+.fp.in .tl-bar{transform:scaleX(1)}
+.tl-bar:hover,.tl-bar:focus-visible{filter:brightness(1.3);box-shadow:0 0 30px -2px rgba(138,232,255,.9)}
+.tl-axis{position:relative;height:22px;margin:12px 0 0 272px}
+.tl-axis span{position:absolute;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--faint)}
+.tl-axis span:first-child{transform:none}.tl-axis span:last-child{transform:translateX(-100%)}
+.tl-now{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--rec)}
+
+.ops{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:5vw;margin-top:14vh;align-items:center}
+.ops-map{padding:16px}
+.ops-map svg{display:block;width:100%;height:auto}
+.ops-h{font-family:var(--sans);font-weight:500;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.05;letter-spacing:-.025em;margin-bottom:26px}
+.ops-list{list-style:none;border-top:1px solid var(--line)}
+.ops-list li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:15px 8px;border-bottom:1px solid var(--line);transition:background .3s}
+.ops-list li.hot{background:rgba(138,232,255,.05)}
+.ops-list .n{font-family:var(--px);font-weight:900;color:var(--faint);transition:color .3s}
+.ops-list li.hot .n{color:var(--cy)}
+.ops-list h4{font-weight:500;font-size:1.02rem;color:#fff}
+.ops-list p{font-size:.9rem;color:var(--dim);margin-top:2px}
+.ops-list .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.g-line{stroke:rgba(190,200,255,.07);stroke-width:1}
+.g-txt{fill:#4c526a;font:8.5px "Geist Mono",monospace;letter-spacing:.1em}
+.arc{fill:none;stroke:url(#arcg);stroke-width:1.1;stroke-dasharray:3 5;opacity:.75;animation:arcmv 1.6s linear infinite}
+@keyframes arcmv{to{stroke-dashoffset:-16}}
+.mvd{fill:#fff}
+.pt .c{fill:var(--cy);transition:fill .3s}
+.pt .r{fill:none;stroke:var(--cy);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+.pt.home .c{fill:var(--mg)}.pt.home .r{stroke:var(--mg)}
+.pt.now .c{fill:var(--ok)}.pt.now .r{stroke:var(--ok)}.pt.now text{fill:var(--ok)}
+.ops-list .k.now{border-color:rgba(125,255,176,.5);color:var(--ok)}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(4.5);opacity:0}}
+.pt text{fill:var(--ink2);font:9.5px "Geist Mono",monospace;letter-spacing:.14em;transition:fill .3s}
+.pt.hot .c{fill:#fff}.pt.hot text{fill:#fff}
+.pt{cursor:default}
+@media(max-width:900px){
+  .fp{padding:20px 18px 16px}
+  .tl-row{grid-template-columns:1fr;gap:6px}
+  .tl-axis{margin-left:0}
+  .ops{grid-template-columns:1fr;gap:28px}
+  .ops-map{max-width:420px}
+}
+
+/* =====================================================================
+   FIELD NOTES — 3D fly-through
+   ===================================================================== */
+.fly{position:relative}
+.fly-stage{position:relative}
+.fly-head{padding:20vh var(--pad) 8vh;max-width:1640px;margin:0 auto}
+.fly-world{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;padding:0 var(--pad) 10vh;max-width:1640px;margin:0 auto}
+.fly-card{position:relative;cursor:pointer}
+.fly-card .ph{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line2);background:var(--bg2)}
+.fly-card img{width:100%;height:auto;transition:transform .8s var(--ease),filter .6s}
+.fly-card:hover img{transform:scale(1.04);filter:saturate(1.15)}
+.fly-card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,5,11,.55));pointer-events:none}
+.plate{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.plate b{color:var(--cy);font-weight:400}
+.fly-hud{display:none}
+/* 3D mode (added by JS when motion is allowed) */
+.fly.is-3d{height:calc(100vh + var(--n,8) * 62vh)}
+.fly.is-3d .fly-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 48%}
+.fly.is-3d .fly-head{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);transform-style:preserve-3d;pointer-events:none;will-change:transform,opacity}
+.fly.is-3d .fly-head .kicker{justify-content:center}
+.fly.is-3d .fly-head .kicker::after{display:none}
+.fly.is-3d .fly-world{position:absolute;inset:0;display:block;padding:0;max-width:none;transform-style:preserve-3d}
+.fly.is-3d .fly-card{position:absolute;left:50%;top:50%;width:clamp(250px,31vw,470px);will-change:transform,opacity;transform-style:preserve-3d}
+.fly.is-3d .fly-card .ph{box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(138,232,255,.06)}
+.fly.is-3d .fly-hud{display:flex;position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);align-items:center;gap:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.fly-hud .bar2{width:min(220px,30vw);height:1px;background:var(--line2);position:relative}
+.fly-hud .bar2 i{position:absolute;left:0;top:0;bottom:0;background:var(--cy);box-shadow:0 0 8px var(--cy);width:0}
+.fly-hud b{color:#fff;font-weight:400}
+
+/* =====================================================================
+   FLIGHT LOG — ground control station
+   ===================================================================== */
+.gcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:22px;margin-top:9vh}
+.feed{position:relative;padding:12px;border-radius:22px}
+.feed-media{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#000}
+.feed-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .5s}
+.feed-host{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.feed-host iframe{position:absolute;left:-1%;top:-1%;width:102%;height:102%;border:0;pointer-events:none}
+.feed.is-playing .feed-host{opacity:1}
+.feed.is-playing .feed-media img{opacity:0}
+.osd{position:absolute;inset:0;pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);z-index:2}
+.osd>*{position:absolute}
+.osd .tl{left:18px;top:16px;display:flex;gap:16px;align-items:center}
+.osd .rec{display:flex;align-items:center;gap:8px}
+.osd .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px var(--rec);animation:blink 1.2s infinite}
+.osd .tr{right:18px;top:16px;display:flex;gap:14px;align-items:center}
+.osd .bat{display:inline-flex;gap:2px;align-items:center}
+.osd .bat i{width:4px;height:9px;background:#fff;opacity:.9}
+.osd .bat i:last-child{opacity:.3}
+.osd .bl{left:18px;bottom:16px;max-width:70%}
+.osd .bl b{display:block;font-family:var(--px);font-weight:900;font-size:clamp(1rem,2.2vw,1.7rem);letter-spacing:.02em;line-height:1;margin-top:6px}
+.osd .br{right:18px;bottom:16px}
+.osd .cross{left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);opacity:.55}
+.osd .cross::before,.osd .cross::after{content:"";position:absolute;background:#fff}
+.osd .cross::before{left:0;right:0;top:50%;height:1px;-webkit-mask:linear-gradient(90deg,#000 35%,transparent 35% 65%,#000 65%);mask:linear-gradient(90deg,#000 35%,transparent 35% 65%,#000 65%)}
+.osd .cross::after{top:0;bottom:0;left:50%;width:1px;-webkit-mask:linear-gradient(180deg,#000 35%,transparent 35% 65%,#000 65%);mask:linear-gradient(180deg,#000 35%,transparent 35% 65%,#000 65%)}
+.osd .horizon{left:22%;right:22%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 20%,transparent 40% 60%,rgba(255,255,255,.35) 80%,transparent)}
+.osd .frame{inset:12px;border:1px solid rgba(255,255,255,.12);border-radius:6px}
+.feed-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.5))}
+.feed-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 6px 2px;flex-wrap:wrap}
+.feed-bar .mono b{color:#fff;font-weight:400}
+.feed-sound{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--line2);border-radius:99px;transition:border-color .3s,color .3s,background .3s}
+.feed-sound:hover{border-color:var(--cy);color:var(--bg);background:var(--cy)}
+.chans{list-style:none;max-height:min(560px,62vw);overflow-y:auto;padding:10px;border-radius:22px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#1c2036 transparent}
+.ch{width:100%;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:left;padding:7px;border-radius:12px;border:1px solid transparent;transition:background .3s,border-color .3s}
+.ch:hover{background:rgba(255,255,255,.04)}
+.ch[aria-current="true"]{background:rgba(138,232,255,.07);border-color:rgba(138,232,255,.35)}
+.ch .th{position:relative;aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:#0d1020}
+.ch .th img{width:100%;height:100%;object-fit:cover}
+.ch[aria-current="true"] .th::after{content:"LIVE";position:absolute;left:5px;top:5px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;padding:2px 5px;border-radius:3px;background:var(--rec);color:#fff}
+.ch .ep{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--cy);text-transform:uppercase}
+.ch .tt{display:block;font-size:.88rem;line-height:1.3;color:var(--ink2);margin-top:3px}
+.ch[aria-current="true"] .tt{color:#fff}
+
+/* =====================================================================
+   BUILD LOG — the hangar (3D carousel)
+   ===================================================================== */
+#builds{overflow:hidden;overflow:clip}
+.hangar-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 15px;border:1px solid var(--line2);border-radius:99px;color:var(--ink2);transition:all .3s}
+.filters button sup{font-size:.85em;color:var(--faint);margin-left:5px;vertical-align:.25em}
+.filters button:hover{border-color:var(--cy);color:#fff}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button[aria-pressed="true"] sup{color:var(--bg)}
+.hctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:flex-end}
+.views{display:flex;border:1px solid var(--line2);border-radius:99px;padding:3px}
+.views button{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 13px;border-radius:99px;color:var(--dim);transition:all .25s}
+.views button[aria-pressed="true"]{background:rgba(138,232,255,.14);color:#fff}
+.hangar{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:3vw;margin-top:7vh;align-items:center}
+.stage{position:relative}
+/* no-JS / fallback: a horizontal strip */
+.rack{display:flex;gap:22px;overflow-x:auto;padding:6px 2px 24px;scroll-snap-type:x mandatory}
+.build{flex:0 0 clamp(220px,24vw,320px);scroll-snap-align:start}
+.build .card{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2)}
+.build .card img{width:100%;height:100%;object-fit:cover}
+.build .meta{margin-top:12px}
+.build .meta .bl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cy)}
+.build .meta h3{font-family:var(--px);font-weight:900;font-size:1.3rem;text-transform:uppercase;line-height:1;margin:6px 0 10px}
+.build dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.build dt{color:var(--faint)}.build dd{color:var(--ink2);text-align:right}
+/* 3D mode */
+.is-3d .rack{display:block;position:relative;height:clamp(340px,58vh,600px);overflow:visible;padding:0;perspective:1400px;perspective-origin:50% 45%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.is-3d .build{position:absolute;left:50%;top:50%;width:clamp(230px,26vw,400px);transition:transform .9s var(--ease),opacity .7s ease,filter .7s ease;will-change:transform;cursor:pointer}
+.is-3d .build .meta{display:none}
+.is-3d .build .card{box-shadow:0 60px 100px -40px rgba(0,0,0,.95);transition:border-color .5s,box-shadow .5s}
+.is-3d .build:not(.on) .card img{filter:saturate(.6) brightness(.65)}
+.is-3d .build.on .card{border-color:rgba(138,232,255,.5);box-shadow:0 60px 110px -40px rgba(0,0,0,.95),0 0 60px -10px rgba(138,232,255,.25)}
+.is-3d .build .card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 45%,transparent 60%);transform:translateX(-100%);transition:transform 1.1s var(--ease)}
+.is-3d .build.on .card::after{transform:translateX(100%)}
+.reflect{display:none}
+.is-3d .reflect{display:block;position:absolute;left:50%;bottom:-2%;width:60%;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(138,232,255,.18),transparent 70%);filter:blur(10px);pointer-events:none}
+.spec{padding:28px 28px 24px;display:none}
+.is-3d .spec{display:block}
+.spec-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.spec-top b{font-family:var(--px);font-weight:900;font-size:1.7rem;letter-spacing:.02em;color:#fff}
+.spec-top b small{font-size:.6em;color:var(--faint)}
+.spec-name{font-family:var(--px);font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,3vw,2.7rem);line-height:.92;margin:22px 0 14px;min-height:1.84em;display:flex;align-items:flex-end;color:#fff}
+.spec-type{margin-bottom:22px}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.spec-grid div{background:rgba(8,10,22,.85);padding:14px 14px 12px}
+.spec-grid dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.spec-grid dd{font-family:var(--px);font-weight:900;font-size:1.45rem;line-height:1.1;margin-top:5px;color:#fff;text-transform:uppercase}
+.spec-ach{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px dashed var(--line2);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);min-height:64px}
+.spec-ach b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--faint);margin-bottom:5px;font-weight:400}
+.spec-ach.has{border-style:solid;border-color:rgba(255,196,107,.45);color:var(--am);background:rgba(255,196,107,.05)}
+.spec-ctl{display:flex;align-items:center;gap:10px;margin-top:20px}
+.rbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:16px;transition:all .3s}
+.rbtn:hover{border-color:var(--cy);color:var(--bg);background:var(--cy)}
+.spec-ctl .grow{flex:1}
+.ticks-bar{display:flex;gap:4px;margin-top:22px}
+.ticks-bar i{flex:1;height:3px;border-radius:2px;background:var(--line2);transition:background .4s}
+.ticks-bar i.on{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.hangar-hint{margin-top:18px}
+/* grid view */
+.hangar.gridv{grid-template-columns:1fr}
+.hangar.gridv .spec,.hangar.gridv .reflect{display:none}
+.is-3d .rack.gridv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 20px;height:auto;perspective:none;overflow:visible;touch-action:auto}
+.is-3d .rack.gridv .build{position:relative;left:auto;top:auto;width:auto;transform:none;opacity:1;transition:none;animation:gIn .6s var(--ease) both}
+.is-3d .rack.gridv .build .meta{display:block}
+.is-3d .rack.gridv .build .card img{filter:none;transition:transform .6s var(--ease)}
+.is-3d .rack.gridv .build:hover .card{border-color:rgba(138,232,255,.5)}
+.is-3d .rack.gridv .build:hover .card img{transform:scale(1.04)}
+@keyframes gIn{from{opacity:0;transform:translateY(16px)}}
+
+/* =====================================================================
+   TOOLKIT
+   ===================================================================== */
+.kit{margin-top:8vh;border-top:1px solid var(--line)}
+.kit-row{position:relative;display:grid;grid-template-columns:clamp(50px,6vw,90px) minmax(0,.9fr) minmax(0,1.3fr);gap:2vw;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);overflow:hidden}
+.kit-row::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 120px at var(--mx,50%) 50%,rgba(138,232,255,.07),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.kit-row:hover::before{opacity:1}
+.kit-row .ix{font-family:var(--px);font-weight:900;font-size:1.3rem;color:var(--faint);transition:color .3s}
+.kit-row h3{font-weight:450;font-size:clamp(1.35rem,2.6vw,2.3rem);letter-spacing:-.02em;line-height:1.1;transition:transform .5s var(--ease)}
+.kit-row .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.kit-row:hover .ix{color:var(--cy)}
+.kit-row:hover h3{transform:translateX(10px)}
+.kit-row:hover .tag{border-color:rgba(138,232,255,.4);color:#fff}
+
+/* =====================================================================
+   PROOF OF WORK
+   ===================================================================== */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:9vh}
+.stat{padding:34px 30px 30px;overflow:hidden}
+.stat .n{font-family:var(--px);font-weight:900;font-size:clamp(4.2rem,10vw,9.5rem);line-height:.82;letter-spacing:-.01em;background:linear-gradient(180deg,#fff 20%,#9aa7d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .n sup{font-size:.42em;vertical-align:1.1em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.stat::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(138,232,255,.35);border-left-color:transparent;border-top-color:transparent;background:radial-gradient(circle,rgba(157,125,255,.25),transparent 70%);pointer-events:none;transition:transform 1.2s var(--ease)}
+.stat:hover::after{transform:rotate(90deg)}
+
+/* =====================================================================
+   CREW
+   ===================================================================== */
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8vh}
+.pass{padding:0;overflow:hidden;transition:transform .6s var(--ease),border-color .4s}
+.pass:hover{transform:translateY(-8px);border-color:rgba(138,232,255,.35)}
+.pass-top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px dashed var(--line2);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.pass-top b{color:var(--cy);font-weight:400}
+.pass-body{padding:26px 22px 28px}
+.pass .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);line-height:1.6}
+.pass h3{font-family:var(--px);font-weight:900;text-transform:uppercase;font-size:clamp(1.55rem,2.3vw,2.05rem);line-height:.95;margin:14px 0 16px;color:#fff}
+.pass p{font-size:.94rem;color:var(--dim)}
+.pass p b{color:var(--ink);font-weight:500}
+.pass-code{display:flex;gap:2px;padding:0 22px 22px;opacity:.5}
+.pass-code i{height:22px;background:var(--ink2)}
+
+/* =====================================================================
+   RECORD + PILOT CARD
+   ===================================================================== */
+.record{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:5vw;margin-top:8vh;align-items:start}
+.idcard{perspective:900px}
+.idc{position:relative;border-radius:20px;overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease);background:linear-gradient(160deg,rgba(40,48,96,.55),rgba(8,10,22,.9));border:1px solid var(--line2);box-shadow:0 60px 100px -40px rgba(0,0,0,.9)}
+.idc-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.idc-top b{font-family:var(--px);font-weight:900;font-size:1.05rem;color:#fff;letter-spacing:.04em}
+.idc-ph{position:relative;margin:0 20px;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#111}
+.idc-ph img{width:100%;height:100%;object-fit:cover}
+.idc-ph::after{content:"";position:absolute;inset:0;mix-blend-mode:color-dodge;opacity:.35;background:linear-gradient(var(--ga,120deg),transparent 25%,rgba(138,232,255,.55) 40%,rgba(255,107,214,.45) 50%,rgba(157,125,255,.5) 60%,transparent 75%);background-size:220% 220%;background-position:var(--gx,50%) var(--gy,50%);transition:background-position .2s}
+.idc-body{padding:18px 20px 20px}
+.idc-name{font-family:var(--px);font-weight:900;font-size:1.65rem;line-height:.95;text-transform:uppercase;color:#fff}
+.idc-role{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin-top:8px}
+.idc-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2)}
+.idc-rows div{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.idc-rows b{display:block;font-weight:400;color:var(--ink);font-size:10.5px;margin-top:2px}
+.idc-dots{display:grid;grid-template-columns:repeat(26,1fr);gap:2px;margin-top:16px;opacity:.55}
+.idc-dots i{aspect-ratio:1;border-radius:50%;background:var(--ink2)}
+.idc-dots i.o{background:transparent}
+.rec-t{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.rec-t td{padding:16px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.rec-t td:first-child{color:var(--ink2);width:58%}
+.rec-t td:last-child{color:var(--dim);text-align:right}
+.rec-t b{color:var(--cy);font-weight:400}
+.badges{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 26px}
+.badge{padding:18px 22px;min-width:170px}
+.badge .b-n{font-family:var(--px);font-weight:900;font-size:2.2rem;line-height:1;color:#fff}
+.badge .b-l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.story{color:var(--ink2);max-width:58ch;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.xtra{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:8vh;padding-top:5vh;border-top:1px solid var(--line)}
+.xtra p{color:var(--dim);margin-top:12px;font-size:.98rem}
+.xtra p b{color:var(--ink);font-weight:500}
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.foot{position:relative;padding:24vh var(--pad) 6vh;max-width:1640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end}
+.foot-h{font-family:var(--px);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,9vw,9.6rem);line-height:.86;color:#eef0f6;text-shadow:0 0 34px rgba(150,200,255,.2);max-width:12ch}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px;margin:7vh 0 10vh}
+.foot-base{display:flex;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line)}
+
+/* =====================================================================
+   LIGHTBOX
+   ===================================================================== */
+.lb{position:fixed;inset:0;z-index:140;background:rgba(3,4,9,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:5vmin}
+.lb.on{display:flex;animation:lbIn .45s var(--ease)}
+@keyframes lbIn{from{opacity:0}}
+.lb-box img{max-width:min(1200px,92vw);max-height:80vh;width:auto;height:auto;border-radius:14px;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.lb-box iframe{width:min(1200px,92vw);aspect-ratio:16/9;max-height:80vh;border:0;border-radius:14px;box-shadow:0 40px 100px rgba(0,0,0,.7);background:#000}
+.lb-cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:center}
+.lb-x{position:absolute;top:22px;right:22px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--line2);border-radius:99px;background:rgba(8,10,22,.6);transition:all .3s}
+.lb-x:hover{border-color:var(--cy);color:var(--bg);background:var(--cy)}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media(max-width:1100px){
+  .mission{grid-template-columns:clamp(60px,9vw,100px) minmax(0,1fr)}
+  .m-stat{grid-column:2;max-width:420px}
+  .proof{grid-template-columns:1fr}
+  .crew{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  body{font-size:16px}
+  .sec{padding:13vh var(--pad) 8vh}
+  .bar{padding-top:16px}
+  .brand-name{display:none}
+  .pill{padding:10px 15px;gap:10px}
+  .pill i{width:24px}
+  .hero-in{grid-template-columns:1fr;grid-template-rows:auto;padding:17vh 0 5vh;gap:0}
+  .hed{font-size:clamp(2.1rem,10.4vw,3.6rem);margin-bottom:min(46vh,360px)}
+  .hero-note{grid-column:1;grid-row:auto;margin:0 0 30px;align-self:auto;max-width:420px}
+  .seek{grid-column:1;grid-row:auto;max-width:none}
+  .cue{display:none}
+  .gcs{grid-template-columns:1fr}
+  .chans{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding:8px}
+  .chans li{flex:0 0 230px}
+  .hangar{grid-template-columns:1fr;gap:20px}
+  .is-3d .rack{height:clamp(300px,52vh,440px)}
+  .is-3d .build{width:min(62vw,320px)}
+  .kit-row{grid-template-columns:42px 1fr;row-gap:14px}
+  .kit-row .tags{grid-column:2;justify-content:flex-start}
+  .record{grid-template-columns:1fr}
+  .idcard{max-width:340px}
+  .xtra{grid-template-columns:1fr}
+  .osd{font-size:9px}
+  .osd .tl,.osd .tr{top:12px}.osd .tl{left:12px}.osd .tr{right:12px}
+  .osd .bl{left:12px;bottom:12px}.osd .br{right:12px;bottom:12px}
+  .osd .cross,.osd .horizon{display:none}
+  .fly.is-3d .fly-card{width:min(70vw,340px)}
+}
+@media(max-width:640px){
+  .is-3d .rack.gridv{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .rack.gridv .build .meta h3{font-size:1.05rem}
+  .rack.gridv .build dl{font-size:9px;gap:3px 8px}
+  .tl-axis span:nth-child(even){display:none}
+  .mission{grid-template-columns:minmax(0,1fr);gap:18px;padding:7vh 0}
+  .m-stat{grid-column:1;max-width:none}
+  .crew{grid-template-columns:1fr}
+  .rec-t td{display:block;width:100%!important;text-align:left!important;padding:2px 0;border:0}
+  .rec-t tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .spec{padding:22px 20px 20px}
+  .feed{padding:8px}
+  .osd .tr .bat,.osd .tr .hide-s{display:none}
+  .foot-h{max-width:none}
+}
+@media print{
+  .haze,#gl,.scan,.grain,#wipe,.boot,.reticle,.hud,.vfoot,.bar,.menu,.callouts,.band,.cue,.seek,#field,#log,#builds,.lb,.ops-map,.idcard,.foot-links{display:none!important}
+  *{color:#111!important;text-shadow:none!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+  html,body{background:#fff!important}
+  .m-title em,em.g,.grad,.stat .n,.stat .n sup{-webkit-text-fill-color:#111!important}
+  .hed .amp{-webkit-text-stroke:0!important}
+  [data-rv],.hed .ln>span{opacity:1!important;transform:none!important;filter:none!important}
+  .hero{min-height:0}.hero-in{display:block;padding:0 0 12px}.hed{font-size:28pt}
+  .sec{padding:18px 0}.h2{font-size:24pt}.kicker{margin-bottom:8px}
+  .glass,.tl-track{border:1px solid #bbb!important}
+  .tl-bar{background:#444!important;transform:none!important}
+  .mission{padding:14px 0;break-inside:avoid}.stat,.pass{break-inside:avoid}
+  .foot{min-height:0;padding:18px 0}.foot-h{font-size:22pt}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-rv].pre{opacity:1;transform:none;filter:none}
+  .js .hed .ln>span{transform:none}
+  .boot{display:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<div class="haze" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="wipe" aria-hidden="true"></canvas>
+<div class="callouts" id="callouts" aria-hidden="true">
+  <svg><line/><line/><line/><line/><circle r="3"/><circle r="3"/><circle r="3"/><circle r="3"/></svg>
+  <span class="co"><b>01</b>GNSS mast</span><span class="co"><b>02</b>Gimbal camera</span><span class="co"><b>03</b>Brushless motor</span><span class="co"><b>04</b>Landing gear</span>
+</div>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-n" id="bootN">000</div>
+  <ul class="boot-log" id="bootLog"><li>IMU calibrated</li><li>Compass aligned</li><li>GPS lock · 14 sats</li><li>ESC check OK</li><li>Armed · ready for take-off</li></ul>
+  <div class="boot-bar"><i id="bootBar"></i></div>
+</div>
+
+<div class="reticle" aria-hidden="true"><i class="r-ring"></i><i class="r-dot"></i><span class="r-lbl"></span></div>
+
+<div class="vfoot" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true">
+  <i></i><i></i><i></i><i></i>
+  <div class="hud-read l"><span class="live">Link</span><span>12.97° N · 77.59° E</span><span>Bangalore, IN</span></div>
+  <div class="hud-read r"><span>ALT <b id="hAlt">000</b> m</span><span>SPD <b id="hSpd">00</b> km/h</span><span>HDG <b id="hHdg">000</b>°</span></div>
+</div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Suyash Jain Singhvi — back to top"><span class="brand-mark">SJS</span><span class="brand-name">Suyash Jain Singhvi · UAV</span></a>
+  <div class="bar-r">
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Turn sound on" data-cursor="Sound"><i></i><i></i><i></i><i></i></button>
+    <nav class="pill" aria-label="Primary"><a href="#work" data-spy="work">Work</a><i aria-hidden="true"></i><a href="#contact" data-spy="contact">Contact</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="All sections">
+  <ol>
+    <li><a href="#top">Intro</a></li>
+    <li><a href="#work">Flagships</a></li>
+    <li><a href="#field">Field notes</a></li>
+    <li><a href="#log">Flight log</a></li>
+    <li><a href="#builds">Build log</a></li>
+    <li><a href="#kit">Toolkit</a></li>
+    <li><a href="#crew">Crew</a></li>
+    <li><a href="#record">Record</a></li>
+  </ol>
+  <div class="menu-foot">
+    <a href="mailto:sjsuyashjainsinghvi@gmail.com">sjsuyashjainsinghvi@gmail.com</a>
+    <a href="https://www.linkedin.com/in/suyash-jain-82639132" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="resume.pdf" download>Résumé ↓</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" data-scene="quad" aria-label="Introduction">
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>DGCA Authorised Remote Pilot &amp; Instructor</p>
+      <h1 class="hed" aria-label="Builds things that move, think and fly.">
+        <span class="ln" aria-hidden="true"><span>Builds things</span></span>
+        <span class="ln" aria-hidden="true"><span>that move,</span></span>
+        <span class="ln" aria-hidden="true"><span>think <span class="amp">&amp;</span> fly<i class="pd"></i></span></span>
+      </h1>
+    </div>
+
+    <aside class="hero-note">
+      <a class="now" href="#m-newspace"><span class="dot" aria-hidden="true"></span><span>Now · Project Manager<b>NewSpace Research &amp; Technologies</b><i>Bangalore, IN</i></span></a>
+      <p class="note-k">10+ years in the air</p>
+      <p class="note-t">Surveillance, mapping and agricultural drones — designed, built, flight-tested and flown into live <b>defence and government</b> operations across India.</p>
+    </aside>
+
+    <div class="seek">
+      <p class="seek-q">What are you looking for?</p>
+      <ul>
+        <li><a href="#m-smartswift"><span>→</span>Defence &amp; surveillance UAVs</a></li>
+        <li><a href="#m-zerogravity"><span>→</span>Aerial mapping</a></li>
+        <li><a href="#builds"><span>→</span>The hangar · <em style="font-style:normal" data-build-count>27</em> builds</a></li>
+        <li><a href="#log"><span>→</span>Flight footage</a></li>
+        <li><a href="#contact"><span>→</span>Work with me</a></li>
+      </ul>
+      <form class="ask" id="ask" action="mailto:sjsuyashjainsinghvi@gmail.com" method="get">
+        <label class="sr" for="askIn">Ask me anything about Suyash’s work</label>
+        <input id="askIn" name="body" type="text" placeholder="Ask me anything..." autocomplete="off" maxlength="200">
+        <button type="submit" aria-label="Ask">↵</button>
+      </form>
+      <div class="sugg" id="sugg"><button type="button">DGCA certified?</button><button type="button">Army drones?</button><button type="button">Where do you work now?</button><button type="button">How do I hire you?</button></div>
+      <div class="ans" id="ans" hidden aria-live="polite">
+        <p class="ans-top"><span>Auto-reply · answers from this portfolio</span><button type="button" id="ansX" aria-label="Close answer">✕</button></p>
+        <p class="ans-q" id="ansQ"></p>
+        <p class="ans-a" id="ansA"></p>
+        <p class="ans-act"><a class="tag" id="ansMail" href="mailto:sjsuyashjainsinghvi@gmail.com">Ask Suyash directly ↗</a></p>
+      </div>
+    </div>
+
+    <div class="cue" aria-hidden="true">Scroll to take off <i></i></div>
+  </div>
+
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="band-in">
+    <div class="band-seg"><span>DGCA Authorised Remote Pilot</span><span>DGCA Certified Drone Instructor</span><span>4+ Years UAV Operations</span><span>Project Manager · NewSpace Research &amp; Technologies</span><span>Ex-Garuda Aerospace</span><span>Director &amp; Founder</span><span>Boeing National Aeromodelling Competition — IIT Kanpur ’17 &amp; IIT Bombay ’18</span><span>Surveillance Drones For The Indian Army</span></div>
+    <div class="band-seg"><span>DGCA Authorised Remote Pilot</span><span>DGCA Certified Drone Instructor</span><span>4+ Years UAV Operations</span><span>Project Manager · NewSpace Research &amp; Technologies</span><span>Ex-Garuda Aerospace</span><span>Director &amp; Founder</span><span>Boeing National Aeromodelling Competition — IIT Kanpur ’17 &amp; IIT Bombay ’18</span><span>Surveillance Drones For The Indian Army</span></div>
+  </div>
+</div>
+
+<!-- ============ FLAGSHIPS ============ -->
+<section class="sec" id="work" data-scene="plane" aria-labelledby="work-h">
+  <p class="kicker" data-rv><b>01</b>The full work history, in order</p>
+  <h2 class="h2" id="work-h" data-scramble>Flagships</h2>
+
+  <div class="fp glass" id="tl" data-rv>
+    <div class="tl-head"><h3>Flight path</h3><p class="mono">2020 → today · tap a bar to jump</p></div>
+    <div class="tl-rows">
+      <div class="tl-row"><p class="tl-lbl">Rockwell Automation<span>Intern · Jan–Apr 2020</span></p><div class="tl-track"><button class="tl-bar" type="button" data-s="2020-01" data-e="2020-04" data-go="#m-rockwell" aria-label="Rockwell Automation, internship, January to April 2020"></button></div></div>
+      <div class="tl-row"><p class="tl-lbl">The Transport Hub<span>IoT Engineer · Dec 2020–Sep 2021</span></p><div class="tl-track"><button class="tl-bar" type="button" data-s="2020-12" data-e="2021-09" data-go="#m-iot" aria-label="The Transport Hub, IoT Engineer, December 2020 to September 2021"></button></div></div>
+      <div class="tl-row"><p class="tl-lbl">ZeroGravity Aerosystems<span>Technical Head · Oct 2021–Oct 2022</span></p><div class="tl-track"><button class="tl-bar" type="button" data-s="2021-10" data-e="2022-10" data-go="#m-zerogravity" aria-label="ZeroGravity Aerosystems, Technical Head, October 2021 to October 2022"></button></div></div>
+      <div class="tl-row"><p class="tl-lbl">Smart Swift Innovations<span>Director · Apr 2022–Aug 2026</span></p><div class="tl-track"><button class="tl-bar" type="button" data-s="2022-04" data-e="2026-08" data-go="#m-smartswift" aria-label="Smart Swift Innovations, Director, April 2022 to August 2026"></button></div></div>
+      <div class="tl-row"><p class="tl-lbl">Reconense Traders<span>Founder &amp; CEO · Nov 2023–Aug 2026</span></p><div class="tl-track"><button class="tl-bar alt" type="button" data-s="2023-11" data-e="2026-08" data-go="#m-reconense" aria-label="Reconense Traders, Founder and CEO, November 2023 to August 2026"></button></div></div>
+      <div class="tl-row"><p class="tl-lbl">Garuda Aerospace<span>Project Manager · Aug–Oct 2026 · Chennai</span></p><div class="tl-track"><button class="tl-bar" type="button" data-s="2026-08" data-e="2026-10" data-go="#m-garuda" aria-label="Garuda Aerospace, Project Manager, August to October 2026"></button></div></div>
+      <div class="tl-row"><p class="tl-lbl">NewSpace Research &amp; Technologies<span>Project Manager · Nov 2026–now · Bangalore</span></p><div class="tl-track"><button class="tl-bar live" type="button" data-s="2026-11" data-e="now" data-go="#m-newspace" aria-label="NewSpace Research and Technologies, Project Manager, November 2026 to present"></button></div></div>
+    </div>
+    <div class="tl-axis" aria-hidden="true"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+  </div>
+
+  <ol class="missions">
+    <!-- FLAGSHIP — NEWSPACE RESEARCH AND TECHNOLOGIES (CURRENT ROLE)
+         To add highlights, paste a <ul class="ticks"><li><b>Verb</b> what you did.</li></ul> after the m-desc paragraph. -->
+    <li class="mission is-now" id="m-newspace" data-rv>
+      <div class="m-idx" aria-hidden="true">01</div>
+      <div>
+        <p class="m-org"><b>NewSpace Research and Technologies Pvt. Ltd.</b> · Project Manager · Bangalore</p>
+        <h3 class="m-title">Now: Project Manager at <em>NewSpace</em></h3>
+        <p class="m-desc">Managing projects at <b>NewSpace Research and Technologies</b> — a Bangalore aerospace &amp; defence R&amp;D company building unmanned aerial systems for national defence.</p>
+      </div>
+      <aside class="m-stat glass brk">
+        <p class="m-date"><span>Nov 2026 — Present</span><span class="live">Current</span></p>
+        <p class="m-num">Now</p>
+        <p class="m-lbl">Current role · Bangalore</p>
+        <p class="m-cap">Project Manager</p>
+      </aside>
+    </li>
+
+    <!-- FLAGSHIP — GARUDA AEROSPACE -->
+    <li class="mission" id="m-garuda" data-rv>
+      <div class="m-idx" aria-hidden="true">02</div>
+      <div>
+        <p class="m-org"><b>Garuda Aerospace Pvt. Ltd.</b> · Project Manager · Chennai</p>
+        <h3 class="m-title">Project Manager at <em>Garuda Aerospace</em></h3>
+        <p class="m-desc">Managed projects at <b>Garuda Aerospace</b> in Chennai — a drone manufacturer working across precision agriculture, aerial inspection and defence, with its own DGCA-approved remote pilot training.</p>
+      </div>
+      <aside class="m-stat glass brk">
+        <p class="m-date"><span>Aug 2026 — Oct 2026</span><span>Chennai</span></p>
+        <p class="m-cap" style="border:0;margin:0;padding:0">Project Manager</p>
+      </aside>
+    </li>
+
+    <!-- FLAGSHIP — DEFENCE SURVEILLANCE DRONES (SMART SWIFT) -->
+    <li class="mission" id="m-smartswift" data-rv>
+      <div class="m-idx" aria-hidden="true">03</div>
+      <div>
+        <p class="m-org"><b>Smart Swift Innovations Pvt. Ltd.</b> · Director · DGCA Authorised Remote Pilot &amp; Instructor</p>
+        <h3 class="m-title">Drones, built for <em>defence</em> and <em>private enterprises</em></h3>
+        <p class="m-desc">Leading manufacturing, assembly, customisation and deployment of UAVs for <b>defence, surveillance, agriculture and survey</b> applications — including designing and integrating payload-dropping mechanisms for specialised missions, and running the flight testing, calibration and validation that gets every platform mission-ready.</p>
+        <ul class="ticks">
+          <li><b>Delivered</b> surveillance drone platforms to multiple Indian Army units.</li>
+          <li><b>Trained</b> police departments, forest officers, army personnel and educational institutions on drone operations and safety procedures.</li>
+          <li><b>Ran</b> crowd-monitoring and city-mapping surveillance missions end-to-end.</li>
+          <li><b>Managed</b> the full deployment lifecycle — mission planning, maintenance, testing, field ops.</li>
+        </ul>
+      </div>
+      <aside class="m-stat glass brk">
+        <p class="m-date"><span>Apr 2022 — Aug 2026</span><span>Director</span></p>
+        <p class="m-num">4<sup>+</sup></p>
+        <p class="m-lbl">Years running UAV operations end-to-end</p>
+        <p class="m-cap">DGCA Authorised, Small &amp; Medium UAV</p>
+      </aside>
+    </li>
+
+    <!-- FLAGSHIP 02 — RECONENSE TRADERS -->
+    <li class="mission" id="m-reconense" data-rv>
+      <div class="m-idx" aria-hidden="true">04</div>
+      <div>
+        <p class="m-org"><b>Reconense Traders (OPC) Pvt. Ltd.</b> · Founder &amp; CEO</p>
+        <h3 class="m-title">A second company, off the <em>runway</em></h3>
+        <p class="m-desc">Building and commercialising <b>gel-based medical insole products</b> — working alongside medical professionals on product design and clinical validation, while owning manufacturing coordination, supply chain and overall business operations.</p>
+        <ul class="ticks">
+          <li><b>Co-developed</b> product design with medical professionals through clinical validation.</li>
+          <li><b>Runs</b> manufacturing coordination and supply chain end-to-end.</li>
+          <li><b>Owns</b> commercialisation and overall business operations.</li>
+        </ul>
+      </div>
+      <aside class="m-stat glass brk">
+        <p class="m-date"><span>Nov 2023 — Aug 2026</span><span>Founder</span></p>
+        <p class="m-num">2023</p>
+        <p class="m-lbl">Founded, run alongside the UAV business</p>
+        <p class="m-cap">Founder &amp; CEO</p>
+      </aside>
+    </li>
+
+    <!-- FLAGSHIP 03 — NATIONWIDE FIXED-WING MAPPING -->
+    <li class="mission" id="m-zerogravity" data-scene="terrain" data-rv>
+      <div class="m-idx" aria-hidden="true">05</div>
+      <div>
+        <p class="m-org"><b>ZeroGravity Aerosystems Pvt. Ltd.</b> · Technical Head</p>
+        <h3 class="m-title">Mapping <em>India</em>, fixed-wing mission by mission</h3>
+        <p class="m-desc">Led UAV survey and mapping projects under <b>Swamitva Yojana, Survey of India, Haryana Development Authority, the Watershed Department and ULBD</b> — managing fixed-wing drone operations for large-scale aerial mapping, including platforms developed and tested for high-altitude terrain operations in <b>Ladakh</b>.</p>
+        <ul class="ticks">
+          <li><b>Delivered</b> multiple government mapping projects across India.</li>
+          <li><b>Owned</b> system integration, flight validation and troubleshooting.</li>
+          <li><b>Coordinated</b> manufacturing and customisation of drones for commercial and private clients.</li>
+        </ul>
+      </div>
+      <aside class="m-stat glass brk">
+        <p class="m-date"><span>Oct 2021 — Oct 2022</span><span>Tech Head</span></p>
+        <p class="m-num">5<sup>+</sup></p>
+        <p class="m-lbl">Government &amp; institutional bodies served</p>
+        <p class="m-cap">Fixed-wing, high-altitude mapping</p>
+      </aside>
+    </li>
+
+    <!-- FLAGSHIP 04 — IoT ENGINEER, THE TRANSPORT HUB -->
+    <li class="mission" id="m-iot" data-scene="stars" data-rv>
+      <div class="m-idx" aria-hidden="true">06</div>
+      <div>
+        <p class="m-org"><b>The Transport Hub · Kitzo Insights Pvt. Ltd.</b> · IoT Engineer · Noida</p>
+        <h3 class="m-title">Before drones, there was <em>IoT</em></h3>
+        <p class="m-desc">Built IoT monitoring systems for industrial and logistics use — RFID-based vehicle tracking across manufacturing facilities, real-time temperature and humidity monitoring for cold storage, and monitoring for refrigerated transport fleets, connecting field hardware through Arduino and Raspberry Pi-based systems.</p>
+        <ul class="ticks">
+          <li><b>Implemented</b> RFID-based vehicle tracking across manufacturing facilities.</li>
+          <li><b>Built</b> real-time temperature &amp; humidity monitoring for cold storage environments.</li>
+          <li><b>Developed</b> monitoring solutions for refrigerated transportation fleets.</li>
+        </ul>
+      </div>
+      <aside class="m-stat glass brk">
+        <p class="m-date"><span>Dec 2020 — Sep 2021</span><span>Noida</span></p>
+        <p class="m-num">350<sup>+</sup></p>
+        <p class="m-lbl">IoT devices monitored &amp; maintained</p>
+        <p class="m-cap">IoT Engineer, Noida</p>
+      </aside>
+    </li>
+
+    <!-- FLAGSHIP 05 — ROCKWELL AUTOMATION INTERNSHIP -->
+    <li class="mission" id="m-rockwell" data-scene="stars" data-rv>
+      <div class="m-idx" aria-hidden="true">07</div>
+      <div>
+        <p class="m-org"><b>Rockwell Automation India Pvt. Ltd.</b> · Internship</p>
+        <h3 class="m-title">Where it <em>started</em></h3>
+        <p class="m-desc">Worked on industrial automation projects involving PLC and HMI integration — assisting with L2 integration processes for automated control systems, and supporting panel design and industrial automation deployment activities.</p>
+      </div>
+      <aside class="m-stat glass brk">
+        <p class="m-date"><span>Jan 2020 — Apr 2020</span><span>Intern</span></p>
+        <p class="m-cap" style="border:0;margin:0;padding:0">PLC · HMI · L2 integration · Panel design</p>
+      </aside>
+    </li>
+  </ol>
+
+  <!-- FIELD OF OPERATIONS — locations come straight from the work history above.
+       Add a place: copy an <li>, set data-lat / data-lon (decimal degrees) and data-side (l or r). -->
+  <div class="ops" id="ops" data-scene="stars">
+    <div class="ops-map glass brk" id="opsMap" data-rv></div>
+    <div data-rv>
+      <p class="kicker"><b>◎</b>Field of operations</p>
+      <h3 class="ops-h">Where the missions flew</h3>
+      <ol class="ops-list" id="opsList">
+        <li data-lat="12.97" data-lon="77.59" data-side="l" data-label="Bangalore · Now" data-now="1"><span class="n">01</span><div><h4>Bangalore, Karnataka</h4><p>Current base — Project Manager at NewSpace Research and Technologies (since Nov 2026).</p></div><span class="k now">Now</span></li>
+        <li data-lat="13.08" data-lon="80.27" data-side="r" data-label="Chennai"><span class="n">02</span><div><h4>Chennai, Tamil Nadu</h4><p>Project Manager at Garuda Aerospace (Aug–Oct 2026).</p></div><span class="k">Garuda</span></li>
+        <li data-lat="26.91" data-lon="75.79" data-side="l" data-label="Jaipur · Base" data-home="1"><span class="n">03</span><div><h4>Jaipur, Rajasthan</h4><p>Home base. B.Tech at MUJ, Wings Club, and the Rajasthan leg of TALON’s mapping runs.</p></div><span class="k">Base</span></li>
+        <li data-lat="29.06" data-lon="76.09" data-side="l" data-label="Haryana"><span class="n">04</span><div><h4>Haryana</h4><p>Fixed-wing survey for the Haryana Development Authority — TALON mapped Haryana &amp; Rajasthan.</p></div><span class="k">Mapping</span></li>
+        <li data-lat="34.16" data-lon="77.58" data-side="r" data-label="Ladakh"><span class="n">05</span><div><h4>Ladakh</h4><p>Platforms developed and tested for high-altitude terrain operations.</p></div><span class="k">High altitude</span></li>
+        <li data-lat="28.54" data-lon="77.39" data-side="r" data-label="Noida"><span class="n">06</span><div><h4>Noida, Uttar Pradesh</h4><p>IoT Engineer at The Transport Hub — RFID tracking and cold-chain monitoring.</p></div><span class="k">IoT</span></li>
+        <li data-lat="26.51" data-lon="80.23" data-side="r" data-label="IIT Kanpur"><span class="n">07</span><div><h4>IIT Kanpur</h4><p>Boeing National Aeromodelling Competition, 2017.</p></div><span class="k">Competition</span></li>
+        <li data-lat="19.13" data-lon="72.92" data-side="r" data-label="IIT Bombay"><span class="n">08</span><div><h4>IIT Bombay</h4><p>Boeing National Aeromodelling Competition, 2018.</p></div><span class="k">Competition</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIELD NOTES (3D fly-through) ============ -->
+<!--
+  HOW TO ADD A PHOTO
+  1. Put a web-sized image in assets/web/pics/ (or reuse assets/pics/).
+  2. Copy one <figure class="fly-card"> block and change img src, data-src, data-cap,
+     the FN number and caption. data-x / data-y move the card left-right / up-down
+     (in % of the screen), data-r tilts it. The section length adjusts by itself.
+-->
+<section class="fly" id="field" data-scene="loop" aria-labelledby="field-h">
+  <div class="fly-stage">
+    <div class="fly-head">
+      <p class="kicker"><b>02</b>From the workshop &amp; the wild</p>
+      <h2 class="h2" id="field-h" data-scramble>Field notes</h2>
+      <p class="sec-sub">Keep scrolling — you're flying through the archive. Tap a frame to open it.</p>
+    </div>
+    <div class="fly-world">
+      <figure class="fly-card" data-x="-21" data-y="-5" data-r="9" data-lb="img" data-src="assets/web/pics/1.webp" data-cap="FN.01 · Flying Training, 2022" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/1.webp" alt="Flying training session with fixed-wing models on a field, 2022" loading="lazy" width="1280" height="960"></div>
+        <figcaption class="plate"><b>FN.01</b><span>Flying Training, 2022</span></figcaption>
+      </figure>
+      <figure class="fly-card" data-x="22" data-y="6" data-r="-9" data-lb="img" data-src="assets/web/pics/2.webp" data-cap="FN.02 · AIRUN, 2019" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/2.webp" alt="Visitors looking at a model aircraft at AIRUN, 2019" loading="lazy" width="1280" height="853"></div>
+        <figcaption class="plate"><b>FN.02</b><span>AIRUN, 2019</span></figcaption>
+      </figure>
+      <figure class="fly-card" data-x="-24" data-y="7" data-r="7" data-lb="img" data-src="assets/web/pics/3.webp" data-cap="FN.03 · MUJ, 2017" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/3.webp" alt="Group photo with model aircraft at Manipal University Jaipur, 2017" loading="lazy" width="1280" height="853"></div>
+        <figcaption class="plate"><b>FN.03</b><span>MUJ, 2017</span></figcaption>
+      </figure>
+      <figure class="fly-card" data-x="20" data-y="-7" data-r="-7" data-lb="img" data-src="assets/web/pics/4.webp" data-cap="FN.04 · MUJ, 2017" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/4.webp" alt="Students at MUJ with model aircraft flying overhead, 2017" loading="lazy" width="1000" height="1000"></div>
+        <figcaption class="plate"><b>FN.04</b><span>MUJ, 2017</span></figcaption>
+      </figure>
+      <figure class="fly-card" data-x="-19" data-y="-2" data-r="9" data-lb="img" data-src="assets/web/pics/5.webp" data-cap="FN.05 · AIRUN, 2019" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/5.webp" alt="Presenting a fixed-wing model at AIRUN, 2019" loading="lazy" width="715" height="512"></div>
+        <figcaption class="plate"><b>FN.05</b><span>AIRUN, 2019</span></figcaption>
+      </figure>
+      <figure class="fly-card" data-x="23" data-y="5" data-r="-8" data-lb="img" data-src="assets/web/pics/6.webp" data-cap="FN.06 · MUJ, 2018" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/6.webp" alt="Model aircraft and drones on display at MUJ, 2018" loading="lazy" width="1024" height="518"></div>
+        <figcaption class="plate"><b>FN.06</b><span>MUJ, 2018</span></figcaption>
+      </figure>
+      <figure class="fly-card" data-x="-22" data-y="6" data-r="7" data-lb="img" data-src="assets/web/pics/10.webp" data-cap="FN.07 · Defense, 2024" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/10.webp" alt="Team with a surveillance drone on a field, 2024" loading="lazy" width="1600" height="1200"></div>
+        <figcaption class="plate"><b>FN.07</b><span>Defense, 2024</span></figcaption>
+      </figure>
+      <figure class="fly-card" data-x="0" data-y="0" data-r="0" data-lb="img" data-src="assets/web/pics/11.webp" data-cap="FN.08 · Drone Training, 2025" data-cursor="View">
+        <div class="ph"><img src="assets/web/pics/sm/11.webp" alt="Drone training session with uniformed personnel, 2025" loading="lazy" width="1600" height="1200"></div>
+        <figcaption class="plate"><b>FN.08</b><span>Drone Training, 2025</span></figcaption>
+      </figure>
+    </div>
+    <div class="fly-hud" aria-hidden="true"><span>FN <b id="flyN">01</b> / <span id="flyT">08</span></span><span class="bar2"><i id="flyBar"></i></span><span id="flyCap">Flying Training, 2022</span></div>
+  </div>
+</section>
+
+<!-- ============ FLIGHT LOG (ground control station) ============ -->
+<!--
+  HOW TO ADD A FLIGHT CLIP (YouTube)
+  Copy one <li> in the channel list below and change data-yt (the video ID — the part
+  after youtu.be/ or watch?v=), the EP number and the title. That's it.
+-->
+<section class="sec" id="log" data-scene="plane" aria-labelledby="log-h">
+  <p class="kicker" data-rv><b>03</b>Where the hours went</p>
+  <h2 class="h2" id="log-h" data-scramble>Flight log</h2>
+  <p class="sec-sub" data-rv>Straight from the ground station — clips from the Drone Diaries channel. Pick a feed on the right; it plays muted here, or open it with sound.</p>
+
+  <div class="gcs" id="gcs" data-rv>
+    <div class="feed glass" id="feed">
+      <div class="feed-media">
+        <img id="feedPoster" src="https://i.ytimg.com/vi/waLRoTDadas/hqdefault.jpg" alt="">
+        <div class="feed-host"><div id="feedHost"></div></div>
+        <div class="osd" aria-hidden="true">
+          <span class="frame"></span>
+          <div class="tl"><span class="rec">REC</span><span id="osdCh">CH 01</span></div>
+          <div class="tr"><span class="hide-s">GPS 14</span><span class="bat"><i></i><i></i><i></i><i></i></span><span>87%</span></div>
+          <span class="horizon"></span><span class="cross"></span>
+          <div class="bl"><span id="osdEp">EP 001</span><b id="osdTitle">Agriculture Drone Flying</b></div>
+          <div class="br" id="osdTc">00:00:00</div>
+        </div>
+      </div>
+      <div class="feed-bar">
+        <p class="mono">Now showing <b id="feedNow">EP 001 · Agriculture Drone Flying</b></p>
+        <button class="feed-sound" id="feedSound" type="button" data-cursor="Play">▶ Watch with sound</button>
+      </div>
+    </div>
+
+    <ol class="chans glass" id="chans" aria-label="Flight clips">
+      <li><button class="ch" type="button" data-yt="waLRoTDadas"><span class="th"><img src="https://i.ytimg.com/vi/waLRoTDadas/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 001</span><span class="tt">Agriculture Drone Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="3ppie3K83Ak"><span class="th"><img src="https://i.ytimg.com/vi/3ppie3K83Ak/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 002</span><span class="tt">Sea Otter Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="cE1dJc5Bb10"><span class="th"><img src="https://i.ytimg.com/vi/cE1dJc5Bb10/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 003</span><span class="tt">Fixed Wing Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="DTR8oOdnLek"><span class="th"><img src="https://i.ytimg.com/vi/DTR8oOdnLek/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 004</span><span class="tt">Fixed Wing Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="60pXw7owROg"><span class="th"><img src="https://i.ytimg.com/vi/60pXw7owROg/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 005</span><span class="tt">Fixed Wing Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="ZKU9Dfndy_Q"><span class="th"><img src="https://i.ytimg.com/vi/ZKU9Dfndy_Q/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 006</span><span class="tt">Fixed Wing Flying Duo</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="zchzA9tAuAo"><span class="th"><img src="https://i.ytimg.com/vi/zchzA9tAuAo/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 007</span><span class="tt">Fixed Wing Circular Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="LBYZ0RIvhHw"><span class="th"><img src="https://i.ytimg.com/vi/LBYZ0RIvhHw/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 008</span><span class="tt">Para Glider Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="XTR79c1Qgyo"><span class="th"><img src="https://i.ytimg.com/vi/XTR79c1Qgyo/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 009</span><span class="tt">Toy Multirotor Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="2uS5yTWMIhg"><span class="th"><img src="https://i.ytimg.com/vi/2uS5yTWMIhg/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 011</span><span class="tt">Fixed Wing Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="mg2KkwBW6R8"><span class="th"><img src="https://i.ytimg.com/vi/mg2KkwBW6R8/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 012</span><span class="tt">Multirotor with Thermal Camera</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="NXmrYsaaDQM"><span class="th"><img src="https://i.ytimg.com/vi/NXmrYsaaDQM/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 013</span><span class="tt">Multirotor Testing</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="DN_zZIei3J4"><span class="th"><img src="https://i.ytimg.com/vi/DN_zZIei3J4/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 014</span><span class="tt">Indoor Multirotor Flying</span></span></button></li>
+      <li><button class="ch" type="button" data-yt="gh0tcs5R9DQ"><span class="th"><img src="https://i.ytimg.com/vi/gh0tcs5R9DQ/mqdefault.jpg" alt="" loading="lazy"></span><span><span class="ep">EP 110</span><span class="tt">Drone Football</span></span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ BUILD LOG — THE HANGAR ============ -->
+<!--
+  HOW TO ADD A NEW DRONE
+  1. Put its picture in assets/web/planes/ (square works best).
+  2. Copy one whole <article class="build"> block, paste it at the END of the list
+     (the newest build shows first automatically), and update: data-type
+     ("fixed" | "multi" | "model"), the image, BL number, name and the spec rows.
+     Use "—" for anything unknown. Counts and filters update by themselves.
+-->
+<section class="sec" id="builds" data-scene="stars" aria-labelledby="builds-h">
+  <p class="kicker" data-rv><b>04</b>Built, broken, rebuilt</p>
+  <div class="hangar-top">
+    <h2 class="h2" id="builds-h" data-scramble>Build log</h2>
+    <div class="hctl" data-rv>
+    <div class="views" id="views" role="group" aria-label="Layout"><button type="button" data-v="3d" aria-pressed="true">3D</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter builds">
+      <button type="button" data-f="all" aria-pressed="true">All<sup data-c="all"></sup></button>
+      <button type="button" data-f="fixed" aria-pressed="false">Fixed wing<sup data-c="fixed"></sup></button>
+      <button type="button" data-f="multi" aria-pressed="false">Multirotor<sup data-c="multi"></sup></button>
+      <button type="button" data-f="model" aria-pressed="false">Model aircraft<sup data-c="model"></sup></button>
+    </div>
+    </div>
+  </div>
+
+  <div class="hangar" id="hangar" data-rv>
+    <div class="stage">
+      <div class="rack" id="rack" tabindex="0" aria-label="Builds — use the left and right arrow keys to browse">
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/5.webp" alt="DEATHRANGER — fixed-wing build, 2017" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.01</span><h3>Deathranger</h3><dl><dt>Built</dt><dd>02/2017</dd><dt>Flights</dt><dd>~20</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>Boeing National Aeromodelling 2017</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/25.webp" alt="Build BL.02 — fixed-wing rubber-powered glider, 2017" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.02</span><h3>Untitled</h3><dl><dt>Built</dt><dd>02/2017</dd><dt>Flights</dt><dd>4</dd><dt>Top speed</dt><dd>12 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="model"><div class="card"><img src="assets/web/planes/sm/1.webp" alt="VINJET — Boeing 747 model aircraft, 2018" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.03</span><h3>Vinjet</h3><dl><dt>Built</dt><dd>09/2018</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>—</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Model Aircraft</dd><dt>Achievements</dt><dd>AIRUN 2019</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/10.webp" alt="GOOSE — fixed-wing glider, 2019" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.04</span><h3>Goose</h3><dl><dt>Built</dt><dd>01/2019</dd><dt>Flights</dt><dd>~20</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>Boeing National Aeromodelling 2019</dd></dl></div></article>
+
+        <article class="build" data-type="model"><div class="card"><img src="assets/web/planes/sm/11.webp" alt="GUINEA PIG — transporter model aircraft, 2019" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.05</span><h3>Guinea Pig</h3><dl><dt>Built</dt><dd>01/2019</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>—</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Model Aircraft</dd><dt>Achievements</dt><dd>AIRUN 2019</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/28.webp" alt="SKY SURFER — fixed-wing glider, 2019" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.06</span><h3>Sky Surfer</h3><dl><dt>Built</dt><dd>04/2019</dd><dt>Flights</dt><dd>~10</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>AIRUN 2019</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/3.webp" alt="SEA OTTER — fixed-wing float plane, 2019" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.07</span><h3>Sea Otter</h3><dl><dt>Built</dt><dd>05/2019</dd><dt>Flights</dt><dd>1</dd><dt>Top speed</dt><dd>50 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="model"><div class="card"><img src="assets/web/planes/sm/26.webp" alt="WRIGHT FLYER — rubber-powered model, 2019" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.08</span><h3>Wright Flyer</h3><dl><dt>Built</dt><dd>05/2019</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>—</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Model Aircraft</dd><dt>Achievements</dt><dd>AIRUN 2019</dd></dl></div></article>
+
+        <article class="build" data-type="model"><div class="card"><img src="assets/web/planes/sm/19.webp" alt="Build BL.09 — model aircraft, 2019" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.09</span><h3>Untitled</h3><dl><dt>Built</dt><dd>12/2019</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>—</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Model Aircraft</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/6.webp" alt="Build BL.10 — fixed-wing glider, 2020" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.10</span><h3>Untitled</h3><dl><dt>Built</dt><dd>01/2020</dd><dt>Flights</dt><dd>~10</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="model"><div class="card"><img src="assets/web/planes/sm/20.webp" alt="SUKHOI — jet model in display case, 2020" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.11</span><h3>Sukhoi</h3><dl><dt>Built</dt><dd>04/2020</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>—</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Model Aircraft</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="model"><div class="card"><img src="assets/web/planes/sm/21.webp" alt="B2 BOMBER — model in display case, 2020" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.12</span><h3>B2 Bomber</h3><dl><dt>Built</dt><dd>04/2020</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>—</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Model Aircraft</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="model"><div class="card"><img src="assets/web/planes/sm/22.webp" alt="F22 RAPTOR — model in display case, 2020" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.13</span><h3>F22 Raptor</h3><dl><dt>Built</dt><dd>04/2020</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>—</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Model Aircraft</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/23.webp" alt="Build BL.14 — low-wing plane, 2020" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.14</span><h3>Untitled</h3><dl><dt>Built</dt><dd>05/2020</dd><dt>Flights</dt><dd>2</dd><dt>Top speed</dt><dd>45 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/24.webp" alt="RED BULL — mid-wing aerobatic plane, 2020" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.15</span><h3>Red Bull</h3><dl><dt>Built</dt><dd>05/2020</dd><dt>Flights</dt><dd>0</dd><dt>Top speed</dt><dd>80 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/2.webp" alt="Build BL.16 — fixed-wing glider, 2020" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.16</span><h3>Untitled</h3><dl><dt>Built</dt><dd>06/2020</dd><dt>Flights</dt><dd>~15</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/7.webp" alt="THE LOVEBIRDS — pair of fixed-wing gliders, 2021" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.17</span><h3>The Lovebirds</h3><dl><dt>Built</dt><dd>08/2021</dd><dt>Flights</dt><dd>~10</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>2</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/13.webp" alt="TALON — fixed-wing mapping drone, 2022" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.18</span><h3>Talon</h3><dl><dt>Built</dt><dd>08/2022</dd><dt>Flights</dt><dd>300+</dd><dt>Top speed</dt><dd>95 km/h</dd><dt>Units</dt><dd>20</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>Mapped Haryana &amp; Rajasthan</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/27.webp" alt="Build BL.19 — fixed-wing glider, 2022" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.19</span><h3>Untitled</h3><dl><dt>Built</dt><dd>08/2022</dd><dt>Flights</dt><dd>5</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/14.webp" alt="Build BL.20 — high-altitude mapping drone, 2022" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.20</span><h3>Untitled</h3><dl><dt>Built</dt><dd>09/2022</dd><dt>Flights</dt><dd>—</dd><dt>Top speed</dt><dd>90 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/8.webp" alt="Build BL.21 — fixed-wing glider at sunset, 2022" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.21</span><h3>Untitled</h3><dl><dt>Built</dt><dd>10/2022</dd><dt>Flights</dt><dd>~18</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="fixed"><div class="card"><img src="assets/web/planes/sm/9.webp" alt="Build BL.22 — mid-wing engine plane, 2022" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.22</span><h3>Untitled</h3><dl><dt>Built</dt><dd>11/2022</dd><dt>Flights</dt><dd>~1</dd><dt>Top speed</dt><dd>80 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Fixed Wing</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="multi"><div class="card"><img src="assets/web/planes/sm/4.webp" alt="KRISHAKTI — agricultural spraying hexacopter, 2022" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.23</span><h3>Krishakti</h3><dl><dt>Built</dt><dd>12/2022</dd><dt>Flights</dt><dd>~100</dd><dt>Top speed</dt><dd>43 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Hexa Copter</dd><dt>Achievements</dt><dd>Sprayed on ~100 hectares</dd></dl></div></article>
+
+        <article class="build" data-type="multi"><div class="card"><img src="assets/web/planes/sm/15.webp" alt="Build BL.24 — payload hexacopter, 2023" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.24</span><h3>Untitled</h3><dl><dt>Built</dt><dd>04/2023</dd><dt>Flights</dt><dd>~20</dd><dt>Top speed</dt><dd>45 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Hexa Copter</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="multi"><div class="card"><img src="assets/web/planes/sm/16.webp" alt="TRG V1 — training quadcopter, 2025" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.25</span><h3>TRG V1</h3><dl><dt>Built</dt><dd>05/2025</dd><dt>Flights</dt><dd>~20</dd><dt>Top speed</dt><dd>45 km/h</dd><dt>Units</dt><dd>1</dd><dt>Type</dt><dd>Quad Copter</dd><dt>Achievements</dt><dd>—</dd></dl></div></article>
+
+        <article class="build" data-type="multi"><div class="card"><img src="assets/web/planes/sm/18.webp" alt="VICTOR V2 — night-vision thermal quadcopter, 2025" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.27</span><h3>Victor V2</h3><dl><dt>Built</dt><dd>05/2025</dd><dt>Flights</dt><dd>~20</dd><dt>Top speed</dt><dd>60 km/h</dd><dt>Units</dt><dd>3</dd><dt>Type</dt><dd>Quad Copter</dd><dt>Achievements</dt><dd>Delivered to Indian Army</dd></dl></div></article>
+
+        <article class="build" data-type="multi"><div class="card"><img src="assets/web/planes/sm/12.webp" alt="TRG V1 (Ver. 2) — training quadcopter, 2026" loading="lazy"></div>
+          <div class="meta"><span class="bl">BL.28</span><h3>TRG V1 (Ver. 2)</h3><dl><dt>Built</dt><dd>03/2026</dd><dt>Flights</dt><dd>300+</dd><dt>Top speed</dt><dd>45 km/h</dd><dt>Units</dt><dd>21</dd><dt>Type</dt><dd>Quad Copter</dd><dt>Achievements</dt><dd>Delivered to Indian Army</dd></dl></div></article>
+
+      </div>
+      <div class="reflect" aria-hidden="true"></div>
+    </div>
+
+    <aside class="spec glass brk" aria-live="polite">
+      <div class="spec-top"><span id="spBl">BL.28</span><b><span id="spI">01</span><small> / <span id="spN">27</span></small></b></div>
+      <h3 class="spec-name" id="spName">TRG V1 (Ver<i class="pd"></i> 2)</h3>
+      <span class="tag spec-type" id="spType">Quad Copter</span>
+      <dl class="spec-grid">
+        <div><dt>Built</dt><dd id="spBuilt">03/2026</dd></div>
+        <div><dt>Flights</dt><dd id="spFlights">300+</dd></div>
+        <div><dt>Top speed</dt><dd id="spSpeed">45 km/h</dd></div>
+        <div><dt>Units</dt><dd id="spUnits">21</dd></div>
+      </dl>
+      <p class="spec-ach" id="spAch"><b>Achievement</b><span id="spAchT">Delivered to Indian Army</span></p>
+      <div class="spec-ctl">
+        <button class="rbtn" type="button" id="hPrev" aria-label="Previous build" data-cursor="Prev">←</button>
+        <button class="rbtn" type="button" id="hNext" aria-label="Next build" data-cursor="Next">→</button>
+        <span class="grow"></span>
+        <button class="feed-sound" type="button" id="hView" data-cursor="View">View full ↗</button>
+      </div>
+      <div class="ticks-bar" id="hTicks" aria-hidden="true"></div>
+    </aside>
+  </div>
+  <p class="mono hangar-hint" data-rv>Drag, swipe or use the arrows · newest builds first</p>
+</section>
+
+<!-- ============ TOOLKIT ============ -->
+<section class="sec" id="kit" data-scene="stars" aria-labelledby="kit-h">
+  <p class="kicker" data-rv><b>05</b>What the projects above were built with</p>
+  <h2 class="h2" id="kit-h" data-scramble>Toolkit</h2>
+  <div class="kit" data-rv>
+    <div class="kit-row"><span class="ix">01</span><h3>UAV platforms</h3><div class="tags"><span class="tag">Multirotor</span><span class="tag">Fixed-wing</span><span class="tag">Payload-drop systems</span><span class="tag">High-altitude / Ladakh-rated builds</span></div></div>
+    <div class="kit-row"><span class="ix">02</span><h3>Flight operations</h3><div class="tags"><span class="tag">DGCA compliance</span><span class="tag">Flight testing &amp; calibration</span><span class="tag">Mission planning</span><span class="tag">Field deployment</span></div></div>
+    <div class="kit-row"><span class="ix">03</span><h3>Applications</h3><div class="tags"><span class="tag">Aerial survey &amp; mapping</span><span class="tag">Agricultural spraying</span><span class="tag">Surveillance &amp; defence payloads</span><span class="tag">Crowd &amp; city mapping</span></div></div>
+    <div class="kit-row"><span class="ix">04</span><h3>Embedded &amp; IoT</h3><div class="tags"><span class="tag">Arduino</span><span class="tag">Raspberry Pi</span><span class="tag">RFID</span><span class="tag">GSM</span><span class="tag">Sensor integration</span></div></div>
+    <div class="kit-row"><span class="ix">05</span><h3>Industrial automation</h3><div class="tags"><span class="tag">PLC</span><span class="tag">HMI</span><span class="tag">L2 integration</span><span class="tag">Panel design</span></div></div>
+    <div class="kit-row"><span class="ix">06</span><h3>Training &amp; instruction</h3><div class="tags"><span class="tag">DGCA-certified curriculum</span><span class="tag">Police &amp; forest dept. training</span><span class="tag">Army personnel training</span></div></div>
+    <div class="kit-row"><span class="ix">07</span><h3>Operations &amp; business</h3><div class="tags"><span class="tag">End-to-end UAV deployment</span><span class="tag">Manufacturing coordination</span><span class="tag">Project Management</span></div></div>
+  </div>
+</section>
+
+<!-- ============ PROOF OF WORK ============ -->
+<section class="sec" id="impact" data-scene="loop" aria-labelledby="impact-h">
+  <p class="kicker" data-rv><b>06</b>Numbers that left the spreadsheet</p>
+  <h2 class="h2" id="impact-h" data-scramble>Proof of work</h2>
+  <div class="proof">
+    <div class="stat glass" data-rv><p class="n"><span data-count="10">10</span><sup>+</sup></p><p class="l">Years drones experience</p></div>
+    <div class="stat glass" data-rv><p class="n"><span data-count="500">500</span><sup>+</sup></p><p class="l">Hours of drone flying</p></div>
+    <div class="stat glass" data-rv><p class="n"><span data-count="100">100</span><sup>+</sup></p><p class="l">Drones made</p></div>
+  </div>
+</section>
+
+<!-- ============ CREW ============ -->
+<section class="sec" id="crew" data-scene="terrain" aria-labelledby="crew-h">
+  <p class="kicker" data-rv><b>07</b>Off the bench</p>
+  <h2 class="h2" id="crew-h" data-scramble>Also runs things</h2>
+  <div class="crew">
+    <article class="pass glass" data-rv>
+      <div class="pass-top"><span>Access</span><b>MUJ · Club</b></div>
+      <div class="pass-body">
+        <p class="role">Vice President · Wings Club, MUJ</p>
+        <h3>Wings Club</h3>
+        <p>Led Manipal University Jaipur’s aeromodelling and UAV club — the university’s home base for hands-on flight-tech projects, well before drones became the day job.</p>
+      </div>
+      <div class="pass-code" aria-hidden="true"></div>
+    </article>
+    <article class="pass glass" data-rv>
+      <div class="pass-top"><span>Access</span><b>MUJ · Event</b></div>
+      <div class="pass-body">
+        <p class="role">Event Convener · Aeromodelling Festival, MUJ</p>
+        <h3>Aeromodelling Festival</h3>
+        <p>Planned and ran the university’s flagship aeromodelling festival end-to-end, from event design to on-ground execution.</p>
+      </div>
+      <div class="pass-code" aria-hidden="true"></div>
+    </article>
+    <article class="pass glass" data-rv>
+      <div class="pass-top"><span>Access</span><b>National</b></div>
+      <div class="pass-body">
+        <p class="role">Competitor · Boeing National Aeromodelling Competition</p>
+        <h3>National finals, back to back</h3>
+        <p>Represented MUJ at <b>IIT Kanpur (2017)</b> and <b>IIT Bombay (2018)</b> — two straight years at one of India’s most competitive national aeromodelling events.</p>
+      </div>
+      <div class="pass-code" aria-hidden="true"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ RECORD ============ -->
+<section class="sec" id="record" data-scene="stars" aria-labelledby="record-h">
+  <p class="kicker" data-rv><b>08</b>On paper</p>
+  <h2 class="h2" id="record-h" data-scramble>The record</h2>
+
+  <div class="record">
+    <div class="idcard" data-rv>
+      <div class="idc" id="idc">
+        <div class="idc-top"><b>SJS</b><span>Pilot card · UAV</span></div>
+        <div class="idc-ph"><img src="assets/web/portrait.webp" alt="Portrait of Suyash Jain Singhvi" loading="lazy" width="720" height="900"></div>
+        <div class="idc-body">
+          <p class="idc-name">Suyash Jain<br>Singhvi</p>
+          <p class="idc-role">Remote pilot · Drone instructor</p>
+          <div class="idc-rows">
+            <div>Authority<b>DGCA</b></div>
+            <div>Class<b>Small &amp; Medium</b></div>
+            <div>Role<b>Project Manager</b></div>
+            <div>Now at<b>NewSpace (NRT)</b></div>
+            <div>Base<b>Bangalore, IN</b></div>
+            <div>Alma mater<b>MUJ ’20 · ECE</b></div>
+          </div>
+          <div class="idc-dots" id="idcDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-rv>
+      <table class="rec-t">
+        <tr><td>B.Tech, Electronics &amp; Communication Engg.</td><td><b>MUJ</b> · 2016–2020</td></tr>
+        <tr><td>MBA, IT, Fintech &amp; Project Management</td><td><b>MUJ</b> · Ongoing · Since <b>2025</b></td></tr>
+      </table>
+      <div class="badges">
+        <div class="badge glass"><div class="b-n">2 Yrs</div><div class="b-l">Corporate Experience</div></div>
+        <div class="badge glass"><div class="b-n">6 Yrs</div><div class="b-l">Business Experience</div></div>
+      </div>
+      <p class="story">It started with a curiosity for how things fly, turned into building my first drone, and became a career spent designing, testing and flying UAVs — into defence, government mapping and farm operations across the country. The rest of this page is what happened after.</p>
+      <div class="chips">
+        <span class="tag">Drone Manufacturing</span><span class="tag">Payload Integration</span><span class="tag">DGCA Compliance</span><span class="tag">Aerial Mapping</span><span class="tag">Agricultural Drones</span><span class="tag">IoT &amp; Embedded</span><span class="tag">Industrial Automation</span><span class="tag">Defence Operations</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="xtra" data-rv>
+    <div>
+      <p class="mono"><b style="color:var(--cy);font-weight:400">Certifications</b></p>
+      <p><b>DGCA Authorised Remote Pilot</b> and <b>DGCA Certified Drone Instructor</b>, for Small &amp; Medium category UAVs.</p>
+    </div>
+    <div>
+      <p class="mono"><b style="color:var(--cy);font-weight:400">Languages</b></p>
+      <p>English and Hindi — used daily across training sessions with police, forest and army personnel nationwide.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer class="foot" id="contact" data-scene="quadC" aria-labelledby="contact-h">
+  <p class="kicker" data-rv><b>◉</b>Transmission open · Bangalore · Jaipur · Chennai, IN</p>
+  <h2 class="foot-h" id="contact-h" aria-label="Let’s build something that flies." data-scramble>Let’s build something that flies<i class="pd" aria-hidden="true"></i></h2>
+  <div class="foot-links" data-rv>
+    <a class="btn" href="resume.pdf" download data-cursor="Download">Download résumé <span class="ar">↓</span></a>
+    <a class="btn" href="https://www.linkedin.com/in/suyash-jain-82639132" target="_blank" rel="noopener" data-cursor="Open">LinkedIn <span class="ar">↗</span></a>
+    <a class="btn" href="mailto:sjsuyashjainsinghvi@gmail.com" data-cursor="Write">Email <span class="ar">↗</span></a>
+  </div>
+  <div class="foot-base">
+    <span class="mono">© 2026 Suyash Jain Singhvi</span>
+    <span class="mono">sjsuyashjainsinghvi@gmail.com</span>
+    <span class="mono">Made to take flight.</span>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer">
+  <button class="lb-x" type="button" id="lbX">Close ✕</button>
+  <div class="lb-box" id="lbBox"></div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<!-- =====================================================================
+     SITE SCRIPT (no dependencies)
+     ===================================================================== -->
+<script>
+(function(){
+"use strict";
+var doc=document, root=doc.documentElement, body=doc.body;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+var $=function(s,c){return (c||doc).querySelector(s);};
+var $$=function(s,c){return [].slice.call((c||doc).querySelectorAll(s));};
+var clamp=function(v,a,b){return v<a?a:v>b?b:v;};
+
+/* shared state read by the WebGL module */
+var sky=window.__sky={scene:'quad',vel:0,mx:0,my:0,mt:0,rm:rm,fine:fine,mobile:innerWidth<900};
+
+/* ---------- boot loader ---------- */
+(function(){
+  var boot=$('#boot'); if(!boot) return;
+  var seen=false; try{seen=sessionStorage.getItem('sjs-boot')==='1';}catch(e){}
+  function done(){ boot.classList.add('out'); root.classList.add('ready'); try{sessionStorage.setItem('sjs-boot','1');}catch(e){} }
+  if(rm||seen){ boot.style.display='none'; root.classList.add('ready'); return; }
+  var n=$('#bootN'), bar=$('#bootBar'), log=$('#bootLog'), items=$$('li',log), t0=performance.now(), D=1500;
+  (function tick(t){
+    var p=clamp((t-t0)/D,0,1), e=1-Math.pow(1-p,3), v=Math.round(e*100);
+    n.textContent=('00'+v).slice(-3);
+    bar.style.transform='scaleX('+e+')';
+    var li=Math.min(items.length-1,Math.floor(p*items.length));
+    items.forEach(function(it){ it.style.transform='translateY(-'+(li*100)+'%)'; });
+    if(p<1) requestAnimationFrame(tick); else setTimeout(done,180);
+  })(t0);
+})();
+
+/* ---------- reveals (fail-safe) ---------- */
+try{
+  if('IntersectionObserver' in window && !rm){
+    var rvs=$$('[data-rv]');
+    rvs.forEach(function(el){ if(el.getBoundingClientRect().top>innerHeight*.9) el.classList.add('pre'); });
+    var rio=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.remove('pre'); en.target.classList.add('in'); rio.unobserve(en.target);} }); },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+    rvs.forEach(function(el){ rio.observe(el); });
+    setTimeout(function(){ rvs.forEach(function(el){ el.classList.remove('pre'); }); },9000);
+  } else { $$('[data-rv]').forEach(function(el){ el.classList.add('in'); }); }
+}catch(e){ $$('.pre').forEach(function(el){ el.classList.remove('pre'); }); }
+
+/* ---------- heading scramble (decode effect) ---------- */
+var GLYPHS='#%&*+=<>/\\|01XZ$@?';
+function scramble(el){
+  if(el.dataset.done) return; el.dataset.done='1';
+  if(!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent);
+  var walker=doc.createTreeWalker(el,NodeFilter.SHOW_TEXT), nodes=[], nd;
+  while((nd=walker.nextNode())) nodes.push({n:nd,t:nd.nodeValue});
+  var total=nodes.reduce(function(a,o){return a+o.t.length;},0), t0=performance.now(), D=650+total*18;
+  (function f(t){
+    var p=clamp((t-t0)/D,0,1), k=0;
+    nodes.forEach(function(o){
+      var s='';
+      for(var i=0;i<o.t.length;i++,k++){
+        var c=o.t[i], at=(k/total)*.75;
+        s+= (c===' '||p>=at+.25) ? c : GLYPHS[(Math.random()*GLYPHS.length)|0];
+      }
+      o.n.nodeValue=s;
+    });
+    if(p<1) requestAnimationFrame(f); else nodes.forEach(function(o){ o.n.nodeValue=o.t; });
+  })(t0);
+}
+if(!rm && 'IntersectionObserver' in window){
+  var sio=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ scramble(en.target); sio.unobserve(en.target);} }); },{threshold:.4});
+  $$('[data-scramble]').forEach(function(el){ sio.observe(el); });
+}
+
+/* ---------- active WebGL scene + nav spy + HUD ---------- */
+var sceneEls=$$('[data-scene]'), spy=$$('[data-spy]');
+var lastY=scrollY, lastT=performance.now(), vel=0, ticking=false;
+var hAlt=$('#hAlt'), hSpd=$('#hSpd'), hHdg=$('#hHdg');
+function pickScene(){
+  var mid=innerHeight*.5, best=null, bh=1e9;
+  for(var i=0;i<sceneEls.length;i++){
+    var r=sceneEls[i].getBoundingClientRect();
+    if(r.top<=mid && r.bottom>=mid && r.height<bh){ best=sceneEls[i]; bh=r.height; }
+  }
+  if(best) sky.scene=best.dataset.scene;
+  var w=$('#work'), c=$('#contact'), wr=w.getBoundingClientRect(), cr=c.getBoundingClientRect();
+  spy.forEach(function(a){ a.classList.remove('on'); });
+  if(cr.top<innerHeight*.6) spy[1].classList.add('on'); else if(wr.top<innerHeight*.6) spy[0].classList.add('on');
+}
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    var now=performance.now(), y=scrollY, dt=Math.max(16,now-lastT);
+    vel=vel*.6+((y-lastY)/dt)*.4; lastY=y; lastT=now;
+    sky.vel=clamp(vel/4,-1,1);
+    body.classList.toggle('scrolled', y>60);
+    pickScene();
+    var H=doc.documentElement.scrollHeight-innerHeight;
+    if(hAlt) hAlt.textContent=('00'+Math.round(clamp(y/H,0,1)*120)).slice(-3);
+    if(hSpd) hSpd.textContent=('0'+Math.min(95,Math.round(Math.abs(vel)*28))).slice(-2);
+    updFly(); ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',function(){ sky.mobile=innerWidth<900; layoutFly(); onScroll(); });
+/* let speed readout settle back to zero */
+setInterval(function(){ if(performance.now()-lastT>140){ vel*=.5; sky.vel=clamp(vel/4,-1,1); if(hSpd) hSpd.textContent=('0'+Math.min(95,Math.round(Math.abs(vel)*28))).slice(-2);} },120);
+addEventListener('pointermove',function(e){
+  sky.mx=(e.clientX/innerWidth)*2-1; sky.my=(e.clientY/innerHeight)*2-1; if(e.pointerType==='mouse') sky.mt=performance.now();
+  if(hHdg) hHdg.textContent=('00'+Math.round((e.clientX/innerWidth)*359)).slice(-3);
+},{passive:true});
+
+/* ---------- reticle cursor ---------- */
+if(fine && !rm){
+  body.classList.add('has-reticle');
+  var ret=$('.reticle'), lbl=$('.r-lbl', ret), cx=innerWidth/2, cy=innerHeight/2, rx=cx, ry=cy;
+  addEventListener('pointermove',function(e){ cx=e.clientX; cy=e.clientY; },{passive:true});
+  (function loop(){ rx+=(cx-rx)*.22; ry+=(cy-ry)*.22; ret.style.transform='translate3d('+rx+'px,'+ry+'px,0)'; requestAnimationFrame(loop); })();
+  doc.addEventListener('pointerover',function(e){
+    var t=e.target.closest('a,button,[data-cursor],[data-lb],.build,input');
+    var isIn=t && t.tagName==='INPUT';
+    ret.classList.toggle('off',!!isIn);
+    ret.classList.toggle('hot',!!t && !isIn);
+    lbl.textContent=t&&!isIn ? (t.getAttribute('data-cursor')||(t.classList.contains('build')?'Inspect':'')) : '';
+  });
+  doc.addEventListener('pointerleave',function(){ ret.classList.add('off'); });
+  doc.addEventListener('pointerenter',function(){ ret.classList.remove('off'); });
+}
+
+/* ---------- section transition: soft curtain + small particle streaks ---------- */
+var wc=$('#wipe'), wctx=wc.getContext&&wc.getContext('2d'), wiping=false;
+function easeIO(x){ return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+function wipe(mid,goingDown){
+  if(rm||!wctx||wiping){ mid(); return; }
+  wiping=true;
+  var dpr=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight, up=goingDown!==false;
+  wc.width=Math.round(W*dpr); wc.height=Math.round(H*dpr);
+  /* draw as if content travels upward; mirror vertically when travelling up the page */
+  wctx.setTransform(dpr,0,0,up?dpr:-dpr,0,up?0:H*dpr);
+  var FE=Math.max(120,H*.22), N=Math.round(Math.min(240,Math.max(90,W*H/4200))), P=[], i;
+  var COL=[[138,232,255],[157,125,255],[236,238,245],[255,107,214]];
+  for(i=0;i<N;i++){ var r=Math.random(); P.push({x:Math.random()*W,o:(Math.random()-.35)*FE*1.6,v:.25+Math.random()*.9,s:.5+Math.random()*1.4,l:6+Math.random()*30,c:COL[r<.5?0:r<.78?1:r<.94?2:3],tw:Math.random()*6.28}); }
+  var IN=460, OUT=640, t0=performance.now(), phase=0, bg='4,5,11';
+  function band(front,feather,alphaP,dirSign){
+    /* thin glowing seam on the moving edge */
+    var g=wctx.createLinearGradient(0,0,W,0);
+    g.addColorStop(0,'rgba(138,232,255,0)'); g.addColorStop(.3,'rgba(138,232,255,'+(.45*alphaP)+')'); g.addColorStop(.7,'rgba(157,125,255,'+(.45*alphaP)+')'); g.addColorStop(1,'rgba(157,125,255,0)');
+    wctx.fillStyle=g; wctx.fillRect(0,front-.5,W,1);
+    /* particles riding the edge, streaking in the direction of travel */
+    for(var j=0;j<P.length;j++){
+      var q=P[j], y=front+q.o-dirSign*q.v*60*alphaP, a=alphaP*(.35+.65*Math.abs(Math.sin(q.tw+front*.02)));
+      if(y<-40||y>H+40) continue;
+      var c='rgba('+q.c+',', x0=q.x-q.s*.5, L3=q.l/3;
+      wctx.fillStyle=c+(a*.55).toFixed(3)+')'; wctx.fillRect(x0,y,q.s,L3);
+      wctx.fillStyle=c+(a*.25).toFixed(3)+')'; wctx.fillRect(x0,y+L3,q.s,L3);
+      wctx.fillStyle=c+(a*.09).toFixed(3)+')'; wctx.fillRect(x0,y+L3*2,q.s,L3);
+      wctx.fillStyle='rgba('+q.c+','+Math.min(1,a*1.2).toFixed(3)+')';
+      wctx.beginPath(); wctx.arc(q.x,y,q.s*.9,0,6.2832); wctx.fill();
+    }
+  }
+  (function f(t){
+    var e=t-t0, p, k, front, g;
+    wctx.clearRect(0,0,W,H);
+    if(phase===0){
+      p=Math.min(1,e/IN); k=easeIO(p); front=H+FE-(H+FE*2)*k;          /* curtain rises from the bottom */
+      g=wctx.createLinearGradient(0,front,0,front+FE);
+      g.addColorStop(0,'rgba('+bg+',0)'); g.addColorStop(1,'rgba('+bg+',1)');
+      wctx.fillStyle=g; wctx.fillRect(0,front,W,FE);
+      wctx.fillStyle='rgb('+bg+')'; wctx.fillRect(0,front+FE-1,W,H);
+      band(front,FE,Math.min(1,p*1.6),1);
+      if(p>=1){ phase=1; t0=t; mid(); }
+      requestAnimationFrame(f);
+    } else {
+      p=Math.min(1,e/OUT); k=easeIO(p); front=H+FE-(H+FE*2)*k;          /* and leaves through the top */
+      wctx.fillStyle='rgb('+bg+')'; wctx.fillRect(0,-H,W,front-FE+H+1);
+      g=wctx.createLinearGradient(0,front-FE,0,front);
+      g.addColorStop(0,'rgba('+bg+',1)'); g.addColorStop(1,'rgba('+bg+',0)');
+      wctx.fillStyle=g; wctx.fillRect(0,front-FE,W,FE);
+      band(front-FE*.5,FE,1-p,1);
+      if(p<1) requestAnimationFrame(f); else { wctx.setTransform(1,0,0,1,0,0); wctx.clearRect(0,0,wc.width,wc.height); wiping=false; }
+    }
+  })(t0);
+}
+function jumpTo(hash,closeAfter){
+  var el=hash==='#top'?null:doc.getElementById(hash.slice(1));
+  function targetY(){ return el? el.getBoundingClientRect().top+scrollY-(hash.charAt(1)==='m'?110:20) : 0; }
+  wipe(function(){
+    if(closeAfter){ root.classList.add('menu-snap'); closeMenu(); setTimeout(function(){ root.classList.remove('menu-snap'); },50); }
+    window.scrollTo(0,Math.max(0,targetY()));
+    if(history.replaceState) history.replaceState(null,'',hash);
+    onScroll();
+  }, targetY()>=scrollY);
+}
+doc.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var h=a.getAttribute('href'); if(h.length<2) return;
+  if(h!=='#top' && !doc.getElementById(h.slice(1))) return;
+  e.preventDefault();
+  var inMenu=!!a.closest('.menu') && root.classList.contains('menu-open');
+  if(!inMenu) closeMenu();
+  jumpTo(h,inMenu);
+});
+
+/* ---------- menu ---------- */
+var mbtn=$('.menu-btn');
+function closeMenu(){ root.classList.remove('menu-open'); mbtn.setAttribute('aria-expanded','false'); mbtn.setAttribute('aria-label','Open menu'); }
+mbtn.addEventListener('click',function(){
+  var open=!root.classList.contains('menu-open');
+  root.classList.toggle('menu-open',open); mbtn.setAttribute('aria-expanded',String(open)); mbtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+});
+
+/* ---------- ask me anything: instant answers from this page's facts ---------- */
+(function(){
+  var form=$('#ask'), inp=$('#askIn'), box=$('#ans'), qEl=$('#ansQ'), aEl=$('#ansA'), mail=$('#ansMail'); if(!form) return;
+  var EMAIL='sjsuyashjainsinghvi@gmail.com', LI='https://www.linkedin.com/in/suyash-jain-82639132';
+  var nb=$$('.build').length;
+  var KB=[
+    {k:['dgca','certif','licen','rpc','remote pilot','qualif','authoris','authoriz'],a:'Yes — Suyash is a <b>DGCA Authorised Remote Pilot</b> and a <b>DGCA Certified Drone Instructor</b>, for Small &amp; Medium category UAVs.'},
+    {k:['current','now','newspace','nrt','garuda','present','today','latest','recent','project manager','manager','work now','working'],a:'Right now he’s <b>Project Manager at NewSpace Research and Technologies</b> in Bangalore (since Nov 2026). Before that: Project Manager at <b>Garuda Aerospace</b>, Chennai (Aug–Oct 2026). See <a href="#m-newspace">flagships</a>.'},
+    {k:['army','defence','defense','military','surveillance','soldier','police'],a:'He has delivered surveillance drone platforms to multiple <b>Indian Army</b> units — VICTOR V2 and TRG V1 (Ver. 2) are in the <a href="#builds">hangar</a> — and run crowd-monitoring and city-mapping missions end-to-end.'},
+    {k:['map','survey','swamitva','gis','photogramm','ortho','ladakh','haryana','fixed wing','fixed-wing'],a:'At ZeroGravity Aerosystems he led fixed-wing survey &amp; mapping under <b>Swamitva Yojana, Survey of India, the Haryana Development Authority, the Watershed Department and ULBD</b> — including high-altitude platforms tested in Ladakh. His TALON fleet mapped Haryana &amp; Rajasthan.'},
+    {k:['agri','farm','spray','crop','pesticide','krishakti','hectare'],a:'KRISHAKTI, his agricultural hexacopter, has sprayed roughly <b>100 hectares</b> over ~100 flights.'},
+    {k:['train','teach','instruct','course','class','learn','workshop','student'],a:'As a DGCA Certified Drone Instructor he has trained <b>police departments, forest officers, army personnel and educational institutions</b> on drone operations and safety.'},
+    {w:.8,k:['experience','years','how long','senior','background','career'],a:'<b>10+ years</b> around drones, <b>500+ hours</b> of flying, <b>100+ drones</b> made, and 4+ years running UAV operations end-to-end. See the <a href="#tl">flight path</a>.'},
+    {w:.7,k:['build','made','make','manufactur','custom','design','payload','drop','how many'],a:'He designs, builds and customises UAVs — including payload-dropping mechanisms for specialised missions. <b>'+nb+' builds</b> are logged in the <a href="#builds">hangar</a>; 100+ drones made overall.'},
+    {k:['educat','degree','study','studied','college','universit','mba','btech','b.tech','engineering'],a:'B.Tech in Electronics &amp; Communication Engineering from <b>Manipal University Jaipur</b> (2016–2020), and an ongoing MBA in IT, Fintech &amp; Project Management at MUJ (since 2025).'},
+    {w:.8,k:['where','locat','based','city','live','bangalore','bengaluru','jaipur','chennai','relocat'],a:'Currently based in <b>Bangalore</b>, working at NewSpace Research and Technologies. Before that Chennai (Garuda Aerospace), with Jaipur as the long-time home base — missions flown across the country. See the <a href="#ops">operations map</a>.'},
+    {k:['hire','contact','email','reach','work with','collab','project','quote','price','cost','rate','avail','job','opportun','freelanc','consult'],a:'Fastest is email: <a href="mailto:'+EMAIL+'">'+EMAIL+'</a> — or <a href="'+LI+'" target="_blank" rel="noopener">LinkedIn</a>. Tell him what you need flown, built or trained, and where.'},
+    {k:['resume','résumé','cv'],a:'Here you go: <a href="resume.pdf" download>download the résumé (PDF)</a>.'},
+    {k:['company','companies','startup','business','founder','director','insole','reconense','smart swift','ceo'],a:'Currently Project Manager at <b>NewSpace Research and Technologies</b> (Bangalore). Before that: Project Manager at <b>Garuda Aerospace</b> (Chennai), Director at <b>Smart Swift Innovations</b> (UAVs for defence &amp; enterprise), and Founder &amp; CEO of <b>Reconense Traders</b> (gel-based medical insoles).'},
+    {k:['iot','arduino','raspberry','rfid','embedded','sensor','electronic','plc','hmi','automation','rockwell'],a:'Before drones: IoT Engineer at The Transport Hub (RFID tracking, cold-chain monitoring, <b>350+ devices</b>) and an internship at Rockwell Automation (PLC &amp; HMI).'},
+    {k:['language','hindi','english','speak'],a:'English and Hindi — used daily in training sessions nationwide.'},
+    {k:['competition','boeing','iit','award','achiev','prize','airun'],a:'National finals of the <b>Boeing National Aeromodelling Competition</b> at IIT Kanpur (2017) and IIT Bombay (2018), plus several builds shown at AIRUN 2019.'},
+    {k:['fast','speed','kmh','quick'],a:'Fastest build in the log: <b>TALON</b> at 95 km/h — a fixed-wing mapping drone with 300+ flights.'},
+    {k:['video','youtube','footage','clip','watch'],a:'Flight footage lives in the <a href="#log">flight log</a> — clips from the Drone Diaries channel.'},
+    {k:['hello$','hi$','hey$','namaste$','yo$'],a:'Hi! Ask about certifications, defence or mapping work, builds, training — or how to hire Suyash.'}
+  ];
+  function esc(w){ return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+  function match(q){
+    var t=' '+q.toLowerCase().replace(/[^a-z0-9.é\- ]+/g,' ')+' ', best=null, bs=0;
+    KB.forEach(function(e){ var sc=0; e.k.forEach(function(k){ var ex=k.slice(-1)==='$', w=ex?k.slice(0,-1):k; if(new RegExp('(^|\\s)'+esc(w)+(ex?'(\\s|$)':'')).test(t)) sc+=2; }); sc*=(e.w||1); if(sc>bs){ bs=sc; best=e; } });
+    return best;
+  }
+  var timer=null;
+  function ask(q){
+    q=q.trim(); if(!q) return;
+    var hit=match(q), html=hit?hit.a:'I don’t have that one on file — send it straight to Suyash and he’ll get back to you.';
+    box.hidden=false; qEl.textContent='› '+q;
+    mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Question via suyash.pro')+'&body='+encodeURIComponent(q);
+    var tmp=doc.createElement('div'); tmp.innerHTML=html; var plain=tmp.textContent, i=0;
+    clearInterval(timer);
+    if(rm){ aEl.innerHTML=html; return; }
+    timer=setInterval(function(){ i+=3; aEl.innerHTML=''; aEl.textContent=plain.slice(0,i); var c=doc.createElement('span'); c.className='caret'; aEl.appendChild(c); if(window.__blip&&i%9===0) window.__blip(1800); if(i>=plain.length){ clearInterval(timer); aEl.innerHTML=html; } },16);
+  }
+  form.addEventListener('submit',function(e){ e.preventDefault(); ask(inp.value); });
+  $$('#sugg button').forEach(function(b){ b.addEventListener('click',function(){ inp.value=b.textContent; ask(b.textContent); }); });
+  $('#ansX').addEventListener('click',function(){ box.hidden=true; inp.value=''; inp.focus(); });
+})();
+
+/* ---------- rotor sound (WebAudio, off by default; pitch follows scroll speed) ---------- */
+(function(){
+  var btn=$('#snd'), AC=window.AudioContext||window.webkitAudioContext; if(!btn) return; if(!AC){ btn.hidden=true; return; }
+  var ctx=null, on=false, master, o1, o2, lp, amp, lfo, nG, lastBlip=0;
+  function build(){
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=480; lp.Q.value=.8;
+    amp=ctx.createGain(); amp.gain.value=.55; lp.connect(amp); amp.connect(master);
+    o1=ctx.createOscillator(); o1.type='sawtooth'; o1.frequency.value=92;
+    o2=ctx.createOscillator(); o2.type='sawtooth'; o2.frequency.value=184.7;
+    var g1=ctx.createGain(); g1.gain.value=.5; var g2=ctx.createGain(); g2.gain.value=.2;
+    o1.connect(g1); g1.connect(lp); o2.connect(g2); g2.connect(lp);
+    lfo=ctx.createOscillator(); lfo.frequency.value=23; var lg=ctx.createGain(); lg.gain.value=.25; lfo.connect(lg); lg.connect(amp.gain);
+    var len=ctx.sampleRate*2, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0), last=0;
+    for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.2; }
+    var ns=ctx.createBufferSource(); ns.buffer=buf; ns.loop=true;
+    var bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=650; bp.Q.value=.6;
+    nG=ctx.createGain(); nG.gain.value=.3; ns.connect(bp); bp.connect(nG); nG.connect(master);
+    o1.start(); o2.start(); lfo.start(); ns.start();
+    (function tick(){ if(on){ var v=Math.min(1,Math.abs(sky.vel||0)), t=ctx.currentTime;
+      o1.frequency.setTargetAtTime(92*(1+v*.75),t,.25); o2.frequency.setTargetAtTime(184.7*(1+v*.75),t,.25);
+      lfo.frequency.setTargetAtTime(23*(1+v*.9),t,.25); lp.frequency.setTargetAtTime(480+v*1500,t,.3); nG.gain.setTargetAtTime(.3+v*.7,t,.3); }
+      requestAnimationFrame(tick); })();
+  }
+  btn.addEventListener('click',function(){
+    on=!on; btn.setAttribute('aria-pressed',String(on)); btn.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
+    if(on){ if(!ctx) build(); ctx.resume(); master.gain.setTargetAtTime(.06,ctx.currentTime,.5); }
+    else if(ctx){ master.gain.setTargetAtTime(0,ctx.currentTime,.15); setTimeout(function(){ if(!on) ctx.suspend(); },700); }
+  });
+  window.__blip=function(f){
+    if(!on||!ctx) return; var n=performance.now(); if(n-lastBlip<45) return; lastBlip=n;
+    var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime; o.type='sine'; o.frequency.value=f||1400;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.035,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.1);
+  };
+  doc.addEventListener('pointerover',function(e){ if(e.target.closest&&e.target.closest('a,button')) window.__blip(1250); });
+})();
+
+/* ---------- flight path timeline ---------- */
+(function(){
+  var tl=$('#tl'); if(!tl) return;
+  var S=2020, E=2027, span=(E-S)*12, d=new Date(), nowM=(d.getFullYear()-S)*12+d.getMonth();
+  function mo(v){ if(v==='now') return nowM; var q=v.split('-'); return (parseInt(q[0],10)-S)*12+(parseInt(q[1],10)-1); }
+  $$('.tl-bar',tl).forEach(function(b,i){
+    var a=mo(b.dataset.s), z=Math.min(span,mo(b.dataset.e)+1);
+    b.style.left=(a/span*100)+'%'; b.style.width=((z-a)/span*100)+'%'; b.style.transitionDelay=(.15+i*.12)+'s';
+    b.title=b.getAttribute('aria-label');
+    b.addEventListener('click',function(){ jumpTo(b.dataset.go); });
+  });
+  $$('.tl-axis span',tl).forEach(function(sp,i){ sp.style.left=(i/(E-S)*100)+'%'; });
+  var now=(nowM+.5)/span*100;
+  tl.style.setProperty('--now',Math.min(100,Math.max(0,now))+'%');
+  var h=$('.tl-head .mono',tl); if(h) h.innerHTML='2020 → today <span class="tl-now">● now</span> · tap a bar to jump';
+})();
+
+/* ---------- field of operations map (no borders, just coordinates) ---------- */
+(function(){
+  var box=$('#opsMap'), list=$('#opsList'); if(!box||!list) return;
+  var items=$$('li',list), W=370, H=622, LO=70, LA=35.5;
+  function X(lon){ return 30+(lon-LO)*22; } function Y(lat){ return 30+(LA-lat)*24; }
+  var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Plot of operating locations across India by latitude and longitude">';
+  g+='<defs><pattern id="mdots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="rgba(190,200,255,.09)"/></pattern><linearGradient id="arcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6bd6"/><stop offset="1" stop-color="#8ae8ff"/></linearGradient></defs>';
+  g+='<rect width="'+W+'" height="'+H+'" fill="url(#mdots)"/>';
+  for(var lon=70;lon<=84;lon+=2){ var x=X(lon); g+='<line class="g-line" x1="'+x+'" y1="18" x2="'+x+'" y2="'+(H-24)+'"/>'; if(lon%5===0) g+='<text class="g-txt" x="'+(x+3)+'" y="'+(H-10)+'">'+lon+'°E</text>'; }
+  for(var lat=12.5;lat<=35;lat+=2.5){ var y=Y(lat); g+='<line class="g-line" x1="18" y1="'+y+'" x2="'+(W-14)+'" y2="'+y+'"/>'; if(lat%5===0) g+='<text class="g-txt" x="20" y="'+(y-4)+'">'+lat+'°N</text>'; }
+  g+='<text class="g-txt" x="'+(W-24)+'" y="30">N</text><line class="g-line" x1="'+(W-21)+'" y1="34" x2="'+(W-21)+'" y2="54" style="stroke:rgba(190,200,255,.35)"/>';
+  var pts=items.map(function(li){ return {x:X(parseFloat(li.dataset.lon)),y:Y(parseFloat(li.dataset.lat)),l:li.dataset.label,side:li.dataset.side,home:!!li.dataset.home,now:!!li.dataset.now}; });
+  var home=pts.filter(function(p){return p.home;})[0]||pts[0];
+  pts.forEach(function(p,i){
+    if(p===home) return;
+    var mx=(home.x+p.x)/2, my=(home.y+p.y)/2, dx=p.x-home.x, dy=p.y-home.y, L=Math.hypot(dx,dy)||1, k=(i%2?1:-1)*Math.min(60,L*.28);
+    var cx=mx-dy/L*k, cy=my+dx/L*k, d='M'+home.x.toFixed(1)+' '+home.y.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+p.x.toFixed(1)+' '+p.y.toFixed(1);
+    g+='<path class="arc" id="oarc'+i+'" d="'+d+'"/>';
+    g+='<circle class="mvd" r="1.8"><animateMotion dur="'+(2.6+i*.45)+'s" repeatCount="indefinite"><mpath href="#oarc'+i+'"/></animateMotion></circle>';
+  });
+  pts.forEach(function(p,i){
+    var r=p.side==='r', tx=r?10:-10;
+    g+='<g class="pt'+(p.home?' home':'')+(p.now?' now':'')+'" data-i="'+i+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')"><circle class="r" r="3.5"/><circle class="c" r="3.2"/><text x="'+tx+'" y="3.5" text-anchor="'+(r?'start':'end')+'">'+p.l.toUpperCase()+'</text></g>';
+  });
+  box.innerHTML=g+'</svg>';
+  var svg=$('svg',box), gs=$$('.pt',box);
+  if(rm&&svg.pauseAnimations) svg.pauseAnimations();
+  function hot(i,on){ items[i].classList.toggle('hot',on); gs[i].classList.toggle('hot',on); }
+  items.forEach(function(li,i){ li.addEventListener('pointerenter',function(){hot(i,true);}); li.addEventListener('pointerleave',function(){hot(i,false);}); });
+  gs.forEach(function(gg,i){ gg.addEventListener('pointerenter',function(){hot(i,true);}); gg.addEventListener('pointerleave',function(){hot(i,false);}); });
+})();
+
+/* ---------- FIELD NOTES fly-through ---------- */
+var fly=$('#field'), flyCards=$$('.fly-card',fly), flyHead=$('.fly-head',fly), flyOn=false, flyL=[];
+var flyN=$('#flyN'), flyT=$('#flyT'), flyBar=$('#flyBar'), flyCap=$('#flyCap');
+if(!rm && fly && flyCards.length){
+  flyOn=true; fly.classList.add('is-3d'); fly.style.setProperty('--n',flyCards.length);
+  /* title joins the 3D world so it depth-sorts with the photos */
+  var fw=$('.fly-world',fly); if(fw&&flyHead) fw.insertBefore(flyHead,fw.firstChild);
+  if(flyT) flyT.textContent=('0'+flyCards.length).slice(-2);
+}
+function layoutFly(){
+  flyL=flyCards.map(function(c){ return {x:parseFloat(c.dataset.x)||0,y:parseFloat(c.dataset.y)||0,r:parseFloat(c.dataset.r)||0}; });
+  updFly();
+}
+function updFly(){
+  if(!flyOn) return;
+  var r=fly.getBoundingClientRect(), total=fly.offsetHeight-innerHeight;
+  if(r.bottom<-200||r.top>innerHeight+200) return;
+  var p=clamp(-r.top/Math.max(1,total),0,1), mob=innerWidth<900;
+  var gap=mob?950:1250, start=-2100, cam=p*(-start+(flyCards.length-1)*gap), xs=mob?.38:1;
+  var near=0, nd=1e9;
+  flyCards.forEach(function(c,i){
+    var L=flyL[i], z=start-i*gap+cam, o=1;
+    if(z>220) o=clamp(1-(z-220)/380,0,1); else if(z<-1500) o=clamp(1-(-1500-z)/900,0,1);
+    c.style.transform='translate(-50%,-50%) translate3d('+(L.x*xs)+'vw,'+L.y+'vh,'+z.toFixed(1)+'px) rotateY('+(L.r*(mob?.5:1))+'deg)';
+    c.style.opacity=o.toFixed(3);
+    c.style.visibility=o<.01?'hidden':'visible';
+    c.style.pointerEvents=(o>.6&&z<300)?'auto':'none';
+    if(Math.abs(z+300)<nd){ nd=Math.abs(z+300); near=i; }
+  });
+  var hz=-150+cam, ho=hz>200?clamp(1-(hz-200)/350,0,1):1;
+  flyHead.style.transform='translate3d(0,0,'+hz.toFixed(1)+'px)'; flyHead.style.opacity=ho; flyHead.style.visibility=ho<.01?'hidden':'visible';
+  if(flyN) flyN.textContent=('0'+(near+1)).slice(-2);
+  if(flyBar) flyBar.style.width=(p*100)+'%';
+  if(flyCap){ var s=flyCards[near].querySelector('.plate span'); if(s) flyCap.textContent=s.textContent; }
+}
+layoutFly();
+
+/* ---------- lightbox ---------- */
+var lb=$('#lb'), lbBox=$('#lbBox'), lbCap=$('#lbCap'), lbX=$('#lbX'), lbPrev=null;
+function openLb(type,src,cap){
+  lbPrev=doc.activeElement; lbBox.innerHTML='';
+  var el;
+  if(type==='yt'){ el=doc.createElement('iframe'); el.src='https://www.youtube-nocookie.com/embed/'+src+'?autoplay=1&rel=0&playsinline=1'; el.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; el.allowFullscreen=true; el.title=cap||'Video'; el.referrerPolicy='strict-origin-when-cross-origin'; }
+  else { el=doc.createElement('img'); el.src=src; el.alt=cap||''; }
+  lbBox.appendChild(el); lbCap.textContent=cap||'';
+  lb.classList.add('on'); body.style.overflow='hidden'; lbX.focus();
+  if(window.__feedPause) window.__feedPause();
+}
+function closeLb(){ if(!lb.classList.contains('on')) return; lb.classList.remove('on'); lbBox.innerHTML=''; body.style.overflow=''; if(lbPrev&&lbPrev.focus) lbPrev.focus(); if(window.__feedResume) window.__feedResume(); }
+lb.addEventListener('click',function(e){ if(e.target===lb||e.target===lbX) closeLb(); });
+addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeLb(); closeMenu(); } });
+doc.addEventListener('click',function(e){
+  var t=e.target.closest('[data-lb]'); if(!t) return;
+  openLb(t.dataset.lb,t.dataset.src,t.dataset.cap);
+});
+window.__openLb=openLb;
+
+/* ---------- FLIGHT LOG ground station ---------- */
+(function(){
+  var gcs=$('#gcs'); if(!gcs) return;
+  var feed=$('#feed'), chans=$$('.ch',gcs), poster=$('#feedPoster'), now=$('#feedNow');
+  var oCh=$('#osdCh'), oEp=$('#osdEp'), oT=$('#osdTitle'), oTc=$('#osdTc');
+  var cur=0, player=null, ready=false, visible=false, apiAsked=false;
+  function info(i){ var b=chans[i]; return {id:b.dataset.yt, ep:b.querySelector('.ep').textContent, t:b.querySelector('.tt').textContent}; }
+  function paint(i){
+    var d=info(i);
+    chans.forEach(function(b,j){ b.setAttribute('aria-current', j===i?'true':'false'); });
+    poster.src='https://i.ytimg.com/vi/'+d.id+'/hqdefault.jpg';
+    oCh.textContent='CH '+('0'+(i+1)).slice(-2); oEp.textContent=d.ep; oT.textContent=d.t; now.textContent=d.ep+' · '+d.t;
+  }
+  function select(i,user){
+    cur=(i+chans.length)%chans.length; paint(cur); feed.classList.remove('is-playing');
+    if(player&&ready){ try{ player.loadVideoById(info(cur).id); if(!visible) player.pauseVideo(); }catch(e){} }
+    if(user){ var b=chans[cur]; var list=b.closest('.chans'); if(list&&list.scrollHeight>list.clientHeight){ list.scrollTo({top:b.offsetTop-list.offsetTop-40,behavior:'smooth'}); } }
+  }
+  chans.forEach(function(b,i){ b.addEventListener('click',function(){ select(i,true); }); });
+  $$('img',gcs).forEach(function(im){ im.addEventListener('error',function(){ im.style.visibility='hidden'; }); });
+  $('#feedSound').addEventListener('click',function(){ var d=info(cur); openLb('yt',d.id,d.ep+' · '+d.t); });
+  paint(0);
+
+  function loadApi(){
+    if(apiAsked) return; apiAsked=true;
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){ if(prev) try{prev();}catch(e){} make(); };
+    var s=doc.createElement('script'); s.src='https://www.youtube.com/iframe_api'; s.async=true; doc.head.appendChild(s);
+  }
+  function make(){
+    try{
+      player=new YT.Player('feedHost',{
+        host:'https://www.youtube-nocookie.com', videoId:info(cur).id,
+        playerVars:{autoplay:1,mute:1,controls:0,rel:0,modestbranding:1,playsinline:1,disablekb:1,fs:0,iv_load_policy:3,cc_load_policy:0},
+        events:{
+          onReady:function(e){ ready=true; try{ e.target.mute(); if(visible&&!lb.classList.contains('on')) e.target.playVideo(); else e.target.pauseVideo(); }catch(x){} },
+          onStateChange:function(e){
+            if(e.data===YT.PlayerState.PLAYING) feed.classList.add('is-playing');
+            if(e.data===YT.PlayerState.ENDED) select(cur+1);
+          }
+        }
+      });
+    }catch(e){}
+  }
+  window.__feedPause=function(){ if(player&&ready) try{player.pauseVideo();}catch(e){} };
+  window.__feedResume=function(){ if(player&&ready&&visible) try{player.playVideo();}catch(e){} };
+  setInterval(function(){
+    if(!player||!ready||!player.getCurrentTime) return;
+    var s=player.getCurrentTime()||0, h=Math.floor(s/3600), m=Math.floor(s/60)%60, ss=Math.floor(s)%60, f=Math.floor((s%1)*25);
+    oTc.textContent=[('0'+m).slice(-2),('0'+ss).slice(-2),('0'+f).slice(-2)].join(':');
+  },120);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) loadApi(); }); },{rootMargin:'600px 0px'}).observe(gcs);
+    new IntersectionObserver(function(es){ es.forEach(function(en){
+      visible=en.isIntersecting;
+      if(player&&ready){ try{ if(visible&&!lb.classList.contains('on')) player.playVideo(); else player.pauseVideo(); }catch(e){} }
+    }); },{threshold:.3}).observe(feed);
+  } else { visible=true; loadApi(); }
+})();
+
+/* ---------- BUILD LOG hangar (3D carousel) ---------- */
+(function(){
+  var hangar=$('#hangar'), rack=$('#rack'); if(!hangar||!rack) return;
+  var all=$$('.build',rack).reverse();   /* newest first */
+  var counts={all:all.length,fixed:0,multi:0,model:0};
+  all.forEach(function(b){ counts[b.dataset.type]=(counts[b.dataset.type]||0)+1; });
+  $$('[data-c]').forEach(function(s){ s.textContent=counts[s.dataset.c]||0; });
+  $$('[data-build-count]').forEach(function(s){ s.textContent=all.length; });
+  hangar.classList.add('is-3d');
+  all.forEach(function(b){ rack.appendChild(b); b.setAttribute('role','group'); });
+  var list=all.slice(), active=0, prevD=new Map();
+  var sp={bl:$('#spBl'),i:$('#spI'),n:$('#spN'),name:$('#spName'),type:$('#spType'),built:$('#spBuilt'),flights:$('#spFlights'),speed:$('#spSpeed'),units:$('#spUnits'),ach:$('#spAch'),achT:$('#spAchT')};
+  var ticksEl=$('#hTicks');
+  function val(b,key){ var dts=$$('dt',b); for(var i=0;i<dts.length;i++){ if(dts[i].textContent.trim().toLowerCase()===key) return dts[i].nextElementSibling.textContent.trim(); } return '—'; }
+  function clean(v){ return (!v||v==='-')?'—':v; }
+  function fill(b){
+    var name=$('h3',b).textContent.trim();
+    sp.bl.textContent=$('.bl',b).textContent; sp.i.textContent=('0'+(active+1)).slice(-2); sp.n.textContent=list.length;
+    sp.name.innerHTML=''; name.split('.').forEach(function(part,i,arr){ sp.name.appendChild(doc.createTextNode(part)); if(i<arr.length-1){ var d=doc.createElement('i'); d.className='pd'; sp.name.appendChild(d);} }); sp.name.setAttribute('aria-label',name); sp.type.textContent=val(b,'type');
+    sp.built.textContent=clean(val(b,'built')); sp.flights.textContent=clean(val(b,'flights')); sp.speed.textContent=clean(val(b,'top speed')); sp.units.textContent=clean(val(b,'units'));
+    var a=clean(val(b,'achievements')); sp.achT.textContent=a==='—'?'No awards logged for this build.':a; sp.ach.classList.toggle('has',a!=='—');
+    ticksEl.innerHTML=''; list.forEach(function(_,i){ var t=doc.createElement('i'); if(i===active) t.className='on'; ticksEl.appendChild(t); });
+  }
+  var gridMode=false;
+  function setView(v){
+    gridMode=v==='grid';
+    $$('#views button').forEach(function(x){ x.setAttribute('aria-pressed',String(x.dataset.v===v)); });
+    prevD.clear(); layout();
+  }
+  $$('#views button').forEach(function(x){ x.addEventListener('click',function(){ poke(); setView(x.dataset.v); }); });
+  function layout(){
+    hangar.classList.toggle('gridv',gridMode); rack.classList.toggle('gridv',gridMode);
+    if(gridMode){
+      all.forEach(function(b,i){ var show=list.indexOf(b)>-1; b.style.transform=''; b.style.opacity=''; b.style.zIndex=''; b.style.pointerEvents=''; b.style.transition=''; b.style.animationDelay=(Math.min(list.indexOf(b),12)*.035)+'s'; b.hidden=!show; b.classList.remove('on'); b.removeAttribute('aria-hidden'); });
+      return;
+    }
+    all.forEach(function(b){ b.hidden=false; b.style.animationDelay=''; });
+    var n=list.length, cw=(list[0]||all[0]).offsetWidth||300, mob=innerWidth<900;
+    all.forEach(function(b){ if(list.indexOf(b)<0){ b.style.opacity=0; b.style.pointerEvents='none'; b.style.transform='translate(-50%,-50%) translate3d(0,40px,-900px)'; b.setAttribute('aria-hidden','true'); b.classList.remove('on'); prevD.delete(b);} });
+    list.forEach(function(b,i){
+      var d=i-active; if(n>2){ if(d>n/2) d-=n; if(d<-n/2) d+=n; }
+      var ad=Math.abs(d), sg=d<0?-1:1;
+      var x=d===0?0:sg*(cw*(mob?.55:.62)+(ad-1)*cw*(mob?.3:.36));
+      var z=-ad*cw*(mob?.7:.55)-(ad?80:0), ry=d===0?0:-sg*Math.min(30+ad*6,52), y=ad*8;
+      var pd=prevD.has(b)?prevD.get(b):d;
+      if(Math.abs(pd-d)>2){ b.style.transition='none'; }
+      b.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y+'px,'+z.toFixed(1)+'px) rotateY('+ry+'deg)';
+      b.style.opacity=ad>(mob?2.5:3.5)?0:(1-ad*.14).toFixed(2);
+      b.style.zIndex=String(100-ad);
+      b.style.pointerEvents=ad>3?'none':'auto';
+      b.classList.toggle('on',d===0);
+      b.setAttribute('aria-hidden',d===0?'false':'true');
+      if(Math.abs(pd-d)>2){ void b.offsetWidth; b.style.transition=''; }
+      prevD.set(b,d);
+    });
+    if(list[active]) fill(list[active]);
+  }
+  function go(i){ if(!list.length) return; active=(i+list.length)%list.length; layout(); }
+  var lastUser=0; function poke(){ lastUser=performance.now(); }
+  $('#hPrev').addEventListener('click',function(){ poke(); go(active-1); });
+  $('#hNext').addEventListener('click',function(){ poke(); go(active+1); });
+  $('#hView').addEventListener('click',function(){ var b=list[active]; if(!b) return; var im=$('img',b); openLb('img',im.getAttribute('src').replace('/sm/','/'),$('.bl',b).textContent+' · '+$('h3',b).textContent); });
+  rack.addEventListener('keydown',function(e){ if(gridMode) return; if(e.key==='ArrowRight'){ e.preventDefault(); poke(); go(active+1);} if(e.key==='ArrowLeft'){ e.preventDefault(); poke(); go(active-1);} if(e.key==='Enter'){ $('#hView').click(); } });
+  var dragX=null, moved=false;
+  rack.addEventListener('pointerdown',function(e){ dragX=e.clientX; moved=false; poke(); });
+  addEventListener('pointerup',function(e){
+    if(dragX===null) return; var dx=e.clientX-dragX; dragX=null; if(gridMode) return;
+    if(Math.abs(dx)>40){ moved=true; go(active+(dx<0?1:-1)); }
+  });
+  rack.addEventListener('click',function(e){
+    if(moved){ moved=false; return; }
+    var b=e.target.closest('.build'); if(!b) return; poke();
+    var i=list.indexOf(b); if(i<0) return;
+    if(gridMode){ active=i; setView('3d'); var top=hangar.getBoundingClientRect().top+scrollY-110; window.scrollTo({top:top,behavior:rm?'auto':'smooth'}); return; }
+    if(i===active) $('#hView').click(); else go(i);
+  });
+  var wheelLock=0;
+  rack.addEventListener('wheel',function(e){
+    if(gridMode||Math.abs(e.deltaX)<=Math.abs(e.deltaY)||Math.abs(e.deltaX)<8) return;
+    e.preventDefault(); var t=performance.now(); if(t<wheelLock) return; wheelLock=t+380; poke(); go(active+(e.deltaX>0?1:-1));
+  },{passive:false});
+  $$('#filters button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      $$('#filters button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true'); poke();
+      var f=btn.dataset.f; list=all.filter(function(b){ return f==='all'||b.dataset.type===f; });
+      prevD.clear(); active=0; layout();
+    });
+  });
+  /* gentle auto-advance while on screen and idle */
+  var inView=false, hovering=false;
+  hangar.addEventListener('pointerenter',function(){ hovering=true; });
+  hangar.addEventListener('pointerleave',function(){ hovering=false; });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView=es[0].isIntersecting; },{threshold:.35}).observe(hangar);
+  if(!rm) setInterval(function(){ if(!gridMode&&inView&&!hovering&&!lb.classList.contains('on')&&performance.now()-lastUser>9000&&list.length>1) go(active+1); },4200);
+  addEventListener('resize',layout);
+  layout();
+})();
+
+/* ---------- counters ---------- */
+if(!rm && 'IntersectionObserver' in window){
+  var cio=new IntersectionObserver(function(es){ es.forEach(function(en){
+    if(!en.isIntersecting) return; cio.unobserve(en.target);
+    var el=en.target, to=parseInt(el.dataset.count,10), t0=performance.now(), D=1700;
+    (function f(t){ var p=clamp((t-t0)/D,0,1), e=1-Math.pow(2,-10*p); el.textContent=Math.round(e*to); if(p<1) requestAnimationFrame(f); else el.textContent=to; })(t0);
+  }); },{threshold:.6});
+  $$('[data-count]').forEach(function(el){ el.textContent='0'; cio.observe(el); });
+}
+
+/* ---------- toolkit row glow follows pointer ---------- */
+$$('.kit-row').forEach(function(r){ r.addEventListener('pointermove',function(e){ var b=r.getBoundingClientRect(); r.style.setProperty('--mx',(e.clientX-b.left)+'px'); }); });
+
+/* ---------- crew pass barcodes ---------- */
+$$('.pass-code').forEach(function(pc,k){ var s=''; for(var i=0;i<46;i++){ var w=1+((i*7+k*13)%4); s+='<i style="width:'+w+'px;opacity:'+(.4+((i*5+k)%6)/10)+'"></i>'; } pc.innerHTML=s; });
+
+/* ---------- pilot card: dot code + holo tilt ---------- */
+(function(){
+  var dots=$('#idcDots'); if(dots){ var s='', seed=11; for(var i=0;i<78;i++){ seed=(seed*9301+49297)%233280; s+='<i'+(seed/233280<.42?' class="o"':'')+'></i>'; } dots.innerHTML=s; }
+  var c=$('#idc'); if(!c||!fine||rm) return;
+  c.addEventListener('pointermove',function(e){ var b=c.getBoundingClientRect(), x=(e.clientX-b.left)/b.width, y=(e.clientY-b.top)/b.height;
+    c.style.transform='rotateY('+((x-.5)*16)+'deg) rotateX('+((.5-y)*14)+'deg)'; c.style.setProperty('--gx',(x*100)+'%'); c.style.setProperty('--gy',(y*100)+'%'); });
+  c.addEventListener('pointerleave',function(){ c.style.transform=''; });
+})();
+
+onScroll();
+})();
+</script>
+
+<!-- =====================================================================
+     WebGL particle scene (three.js, self-hosted). If anything fails, the page
+     simply keeps its CSS background — nothing else depends on this.
+     ===================================================================== -->
+<script type="module">
+import * as THREE from './assets/js/three.module.min.js';
+const sky = window.__sky || {scene:'quad',vel:0,mx:0,my:0,rm:false,mobile:false};
+const canvas = document.getElementById('gl');
+let renderer;
+try{
+  renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:true, powerPreference:'high-performance'});
+}catch(e){ renderer = null; }
+if(renderer){ start(); }
+
+function start(){
+const low = innerWidth < 760 || (navigator.hardwareConcurrency||8) <= 4;
+const N = low ? 7000 : 15000;
+const DPR = Math.min(devicePixelRatio||1, low ? 1.5 : 1.75);
+renderer.setPixelRatio(DPR);
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, .1, 100);
+camera.position.set(0, 0, 7.5);
+
+/* ---------- deterministic random + samplers ---------- */
+let s0 = 1337;
+const R = () => { s0 |= 0; s0 = s0 + 0x6D2B79F5 | 0; let t = Math.imul(s0 ^ s0 >>> 15, 1 | s0); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rr = (a,b) => a + (b-a)*R();
+const gauss = () => { let u=0; while(!u) u=R(); return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185*R()); };
+function onBox(cx,cy,cz,sx,sy,sz){ const ax=sy*sz, ay=sx*sz, az=sx*sy, t=(ax+ay+az)*R(), s=R()<.5?-1:1; let x=rr(-sx,sx), y=rr(-sy,sy), z=rr(-sz,sz); if(t<ax) x=s*sx; else if(t<ax+ay) y=s*sy; else z=s*sz; return [cx+x,cy+y,cz+z]; }
+function onEll(cx,cy,cz,rx,ry,rz,up){ let x=gauss(),y=gauss(),z=gauss(); const l=Math.hypot(x,y,z)||1; x/=l;y/=l;z/=l; if(up) y=Math.abs(y); return [cx+x*rx,cy+y*ry,cz+z*rz]; }
+function onSeg(a,b,r){
+  const t=R(), p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], L=Math.hypot(d[0],d[1],d[2]); d[0]/=L;d[1]/=L;d[2]/=L;
+  const u=Math.abs(d[1])<.9?[0,1,0]:[1,0,0];
+  let n1=[d[1]*u[2]-d[2]*u[1], d[2]*u[0]-d[0]*u[2], d[0]*u[1]-d[1]*u[0]]; const l1=Math.hypot(n1[0],n1[1],n1[2]); n1=n1.map(v=>v/l1);
+  const n2=[d[1]*n1[2]-d[2]*n1[1], d[2]*n1[0]-d[0]*n1[2], d[0]*n1[1]-d[1]*n1[0]];
+  const an=R()*6.283185, c=Math.cos(an)*r, s=Math.sin(an)*r;
+  return [p[0]+n1[0]*c+n2[0]*s, p[1]+n1[1]*c+n2[1]*s, p[2]+n1[2]*c+n2[2]*s];
+}
+function shell(r0,r1,fy){ const p=onEll(0,0,0,1,1,1); const r=rr(r0,r1); return [p[0]*r,p[1]*r*(fy||1),p[2]*r]; }
+function pick(parts){ let t=R(), acc=0; for(const p of parts){ acc+=p[0]; if(t<=acc) return p[1]; } return parts[parts.length-1][1]; }
+
+/* ---------- attribute buffers ---------- */
+const A = { quad:new Float32Array(N*3), plane:new Float32Array(N*3), terr:new Float32Array(N*3), loop:new Float32Array(N*3), star:new Float32Array(N*3), meta:new Float32Array(N*4), rc:new Float32Array(N*3), pl:new Float32Array(N) };
+
+/* QUADCOPTER (X-frame, y up, nose +z). Rotors 0/2 spin CW, 1/3 CCW. */
+const M=[[.95,.06,.95],[-.95,.06,.95],[-.95,.06,-.95],[.95,.06,-.95]], PH=[0,1.1,2.3,.6], PY=.19, PR=.58;
+const quadParts=[
+  [.13,()=>({p:onBox(0,0,0,.3,.09,.46)})],
+  [.06,()=>({p:onEll(0,.09,.02,.26,.12,.38,true)})],
+  [.14,()=>{const i=(R()*4)|0; return {p:onSeg([M[i][0]*.24,.02,M[i][2]*.3],M[i],.035)};}],
+  [.08,()=>{const i=(R()*4)|0; return {p:R()<.75?onSeg([M[i][0],-.01,M[i][2]],[M[i][0],.16,M[i][2]],.085):[M[i][0]+gauss()*.03,.165,M[i][2]+gauss()*.03]};}],
+  [.27,()=>{const i=(R()*4)|0; let u=rr(-PR,PR); if(Math.abs(u)<.06) u=.06*Math.sign(u||1); const w=(.055*(1-Math.abs(u)/PR)+.012)*rr(-1,1), a=PH[i], c=Math.cos(a), s=Math.sin(a);
+       return {p:[M[i][0]+c*u-s*w, PY+rr(-.006,.006), M[i][2]+s*u+c*w], rot:i};}],
+  [.06,()=>{const i=(R()*4)|0, a=R()*6.283185, r=PR+rr(-.012,.012); return {p:[M[i][0]+Math.cos(a)*r,PY,M[i][2]+Math.sin(a)*r], rot:i, sz:.6};}],
+  [.08,()=>{const s=R()<.5?-1:1; if(R()<.45){ const f=R()<.5?-1:1; return {p:onSeg([s*.2,-.08,.24*f],[s*.34,-.42,.27*f],.018)}; } return {p:onSeg([s*.34,-.42,-.44],[s*.34,-.42,.44],.02)};}],
+  [.03,()=>({p:onEll(0,-.17,.4,.085,.085,.085)})],
+  [.02,()=>({p:R()<.6?onSeg([0,.16,-.26],[0,.34,-.26],.012):[Math.cos(R()*6.28)*.07,.35,-.26+Math.sin(R()*6.28)*.07]})],
+  [.13,()=>({p:shell(1.5,3.4,.8), sz:.5})]
+];
+/* FIXED-WING (nose +x) */
+const planeParts=[
+  [.21,()=>({p:onEll(-.05,0,0,1.22,.13,.13)})],
+  [.03,()=>({p:onEll(.48,.1,0,.32,.08,.09,true)})],
+  [.29,()=>{const z=rr(-1.65,1.65), az=Math.abs(z)/1.65, c=.46-.18*az, xl=.42-.08*az, x=xl-rr(0,c)*(R()<.25?0:1); return {p:[x,.11+.07*Math.abs(z)+(R()<.5?.016:-.016),z]};}],
+  [.08,()=>{const z=rr(-.58,.58), c=.26-.07*Math.abs(z)/.58; return {p:[-.98-rr(0,c),.06+rr(-.01,.01),z]};}],
+  [.05,()=>{const y=rr(.06,.5), k=(y-.06)/.44, c=.3-.15*k, xl=-1.0-.12*k; return {p:[xl-rr(0,c),y,rr(-.012,.012)]};}],
+  [.06,()=>{ if(R()<.55){ const u=rr(-.34,.34), w=rr(-.03,.03); return {p:[1.2, u, w], pl:1}; } const a=R()*6.283, r=.34; return {p:[1.2,Math.cos(a)*r,Math.sin(a)*r], pl:1, sz:.55}; }],
+  [.12,()=>{const s=R()<.5?-1:1; return {p:[.12,.11+.07*1.65,s*1.65], pl:2, sz:.8};}],
+  [.16,()=>({p:shell(1.6,3.6,.7), sz:.5})]
+];
+/* TERRAIN (aerial mapping) */
+const hgt=(x,z)=>.32*Math.sin(x*1.05+.6)*Math.cos(z*1.25-.3)+.16*Math.sin(x*2.2+z*1.6)+.07*Math.sin(x*4.7-z*3.1)-.05;
+const gN=Math.floor(N*.9), cols=Math.round(Math.sqrt(gN*(6/3.6))), rows=Math.floor(gN/cols);
+
+for(let i=0;i<N;i++){
+  const i3=i*3, i4=i*4;
+  // quad
+  let q=pick(quadParts)();
+  A.quad[i3]=q.p[0]; A.quad[i3+1]=q.p[1]; A.quad[i3+2]=q.p[2];
+  A.meta[i4]= q.rot!==undefined ? q.rot : -1;
+  if(q.rot!==undefined){ A.rc[i3]=M[q.rot][0]; A.rc[i3+1]=PY; A.rc[i3+2]=M[q.rot][2]; }
+  let size = q.sz || rr(.75,1.5);
+  // plane
+  const pp=pick(planeParts)();
+  A.plane[i3]=pp.p[0]; A.plane[i3+1]=pp.p[1]; A.plane[i3+2]=pp.p[2]; A.pl[i]=pp.pl||0;
+  // terrain
+  if(i<cols*rows){ const cx=i%cols, cz=(i/cols)|0; const x=-3+6*cx/(cols-1)+rr(-.008,.008), z=-1.8+3.6*cz/(rows-1)+rr(-.008,.008); A.terr[i3]=x; A.terr[i3+1]=hgt(x,z); A.terr[i3+2]=z; }
+  else { const x=rr(-3,3), z=rr(-1.8,1.8); A.terr[i3]=x; A.terr[i3+1]=hgt(x,z)+rr(.25,1.4); A.terr[i3+2]=z; }
+  // loop (figure-8 flight path) — t stored in meta.z, jitter in loop attr
+  if(R()<.82){ const t=R()*6.283185; A.meta[i4+2]=t; A.loop[i3]=gauss()*.05; A.loop[i3+1]=gauss()*.035; A.loop[i3+2]=gauss()*.05; }
+  else { A.meta[i4+2]=-1; const p=shell(.4,3.8,.55); A.loop[i3]=p[0]; A.loop[i3+1]=p[1]; A.loop[i3+2]=p[2]; }
+  // stars
+  const st=shell(2.6,9,.6); A.star[i3]=st[0]; A.star[i3+1]=st[1]; A.star[i3+2]=st[2]*.7-1.2;
+  A.meta[i4+1]=R(); A.meta[i4+3]=size;
+}
+
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(A.quad,3));
+geo.setAttribute('aPlane', new THREE.BufferAttribute(A.plane,3));
+geo.setAttribute('aTerr', new THREE.BufferAttribute(A.terr,3));
+geo.setAttribute('aLoop', new THREE.BufferAttribute(A.loop,3));
+geo.setAttribute('aStar', new THREE.BufferAttribute(A.star,3));
+geo.setAttribute('aMeta', new THREE.BufferAttribute(A.meta,4));
+geo.setAttribute('aRc', new THREE.BufferAttribute(A.rc,3));
+geo.setAttribute('aPl', new THREE.BufferAttribute(A.pl,1));
+geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 20);
+
+const uni={ uTime:{value:0}, uW:{value:new THREE.Vector4(0,0,0,0)}, uW4:{value:1}, uVel:{value:0}, uOp:{value:0}, uPx:{value:DPR}, uSize:{value:low?3.0:2.6},
+  uMouse:{value:new THREE.Vector2(99,99)}, uMouseOn:{value:0}, uPulse:{value:new THREE.Vector2(0,0)}, uPulseT:{value:-10} };
+const mat=new THREE.ShaderMaterial({
+  uniforms:uni, transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending,
+  vertexShader:`
+    uniform float uTime,uW4,uVel,uOp,uPx,uSize,uMouseOn,uPulseT; uniform vec4 uW; uniform vec2 uMouse,uPulse;
+    attribute vec3 aPlane,aTerr,aLoop,aStar,aRc; attribute vec4 aMeta; attribute float aPl;
+    varying vec3 vC; varying float vA;
+    vec3 rotY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+    vec3 rotX(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
+    void main(){
+      float seed=aMeta.y;
+      // quad: spin props
+      vec3 q=position;
+      if(aMeta.x>-.5){ float dir=mod(aMeta.x,2.)<.5?1.:-1.; q=aRc+rotY(position-aRc,uTime*16.*dir); }
+      // plane: nose prop + streaming wingtip trails
+      vec3 pl=aPlane; float trailA=1.;
+      if(aPl>.5&&aPl<1.5){ pl=vec3(1.2,0.,0.)+rotX(aPlane-vec3(1.2,0.,0.),uTime*14.); }
+      if(aPl>1.5){ float k=fract(seed*7.13+uTime*.32); pl.x=aPlane.x-k*3.6; pl.y+= (seed-.5)*.02; trailA=(1.-k)*(1.-k); }
+      // loop: particles travel the figure-8
+      vec3 lo=aLoop; float cometA=1.;
+      if(aMeta.z>=0.){ float t=aMeta.z+uTime*.12; float s=sin(t),c=cos(t),d=1.+s*s; lo=vec3(2.55*c/d,.3*sin(2.*t),1.55*s*c/d)+aLoop; cometA=.5+1.3*pow(fract(aMeta.z/6.2831853+uTime*.05),4.); }
+      vec3 st=rotY(aStar,uTime*.012);
+      vec3 p=q*uW.x+pl*uW.y+aTerr*uW.z+lo*uW.w+st*uW4;
+      float mw=max(max(uW.x,uW.y),max(max(uW.z,uW.w),uW4));
+      float tr=1.-mw;
+      p+=vec3(sin(seed*91.7+uTime*1.3),cos(seed*53.3+uTime*1.1),sin(seed*27.1-uTime*.9))*tr*1.5;
+      p.y+=uVel*(seed-.5)*1.1;
+      // terrain scan line
+      float scanX=sin(uTime*.35)*3.2; float sdx=(aTerr.x-scanX)*3.; float sl=exp(-sdx*sdx)*uW.z;
+      vec4 wp=modelMatrix*vec4(p,1.);
+      // cursor repulsion (world plane z=0)
+      vec2 dm=wp.xy-uMouse; float dl=length(dm); float fm=uMouseOn*smoothstep(.72,0.,dl); fm*=fm;
+      wp.xy+=dm/(dl+.0001)*fm*.32; wp.z+=fm*(seed-.5)*.7;
+      // click shockwave ring
+      float age=uTime-uPulseT;
+      if(age>0.&&age<2.4){ vec2 dp=wp.xy-uPulse; float r=length(dp); float rk=(r-age*3.6)*2.4; float ring=exp(-rk*rk)*(1.-age/2.4); wp.xy+=dp/(r+.0001)*ring*.7; wp.z+=ring*(seed-.5)*1.2; }
+      vec4 mv=viewMatrix*wp;
+      gl_Position=projectionMatrix*mv;
+      float tw=.6+.4*sin(uTime*(1.2+seed*2.5)+seed*40.);
+      gl_PointSize=uSize*aMeta.w*uPx*(7.5/-mv.z)*(.75+.35*tw)*(1.+sl*.6)*1.7;
+      vec3 cy=vec3(.54,.91,1.), vi=vec3(.62,.49,1.), mg=vec3(1.,.42,.84), wh=vec3(.92,.95,1.);
+      vec3 col=mix(cy,vi,smoothstep(-2.2,2.2,p.x-p.y*.6+(seed-.5)*1.6));
+      if(seed>.93) col=mg; if(seed<.09) col=wh;
+      vec3 tc=mix(vi,cy,smoothstep(-.35,.45,aTerr.y)); tc=mix(tc,wh,sl);
+      col=mix(col,tc,uW.z);
+      vC=col;
+      float a=uOp*(.38+.62*tw)*mix(1.,trailA,uW.y*step(1.5,aPl))*mix(1.,cometA,uW.w);
+      a*=1.+sl*1.4;
+      a*=smoothstep(15.,5.,-mv.z);
+      vA=a;
+    }`,
+  fragmentShader:`
+    varying vec3 vC; varying float vA;
+    void main(){ vec2 c=gl_PointCoord-.5; float d=length(c); float core=smoothstep(.2,.0,d); float halo=smoothstep(.5,.0,d); float a=core*.85+halo*halo*.3; if(a<.01) discard; gl_FragColor=vec4(vC*a*vA,a*vA); }`
+});
+mat.blending=THREE.CustomBlending; mat.blendEquation=THREE.AddEquation; mat.blendSrc=THREE.OneFactor; mat.blendDst=THREE.OneFactor;
+const pts=new THREE.Points(geo,mat); pts.frustumCulled=false;
+const pivot=new THREE.Group(), spin=new THREE.Group();
+spin.add(pts); pivot.add(spin); scene.add(pivot);
+
+/* ---------- scene presets ---------- */
+const P={
+  quad:   {w:[1,0,0,0,0], x:.62,  y:-.1,  s:.98,  rx:.4,  yaw:.22, op:1,   mx:0, my:-.05, ms:.55, mop:.95},
+  quadC:  {w:[1,0,0,0,0], x:2.05, y:.35,  s:.82,   rx:.42, yaw:.22, op:1,   mx:0, my:1.3,  ms:.6,  mop:.9},
+  plane:  {w:[0,1,0,0,0], x:1.85, y:.15,  s:.88,  rx:.3,  yaw:.1,  op:.78, mx:0,  my:-.1, ms:.52, mop:.34},
+  terrain:{w:[0,0,1,0,0], x:.9,   y:-.55, s:1.05, rx:.62, yaw:.035,op:.85, mx:0, my:-.75, ms:.62, mop:.4},
+  loop:   {w:[0,0,0,1,0], x:0,    y:0,    s:1.1,  rx:.5,  yaw:.05, op:.72, mx:0, my:0,    ms:.72, mop:.6},
+  stars:  {w:[0,0,0,0,1], x:0,    y:0,    s:1,    rx:.1,  yaw:.012,op:.62, mx:0, my:0,    ms:1,   mop:.55}
+};
+const cur={w:[0,0,0,0,1], x:0, y:0, s:1, rx:.1, yawS:.05, op:0, tilt:0, roll:0};
+let yaw=-.6, t=0, last=performance.now(), vel=0;
+const tanH=Math.tan(THREE.MathUtils.degToRad(35/2))*7.5;
+const toWorld=(cx,cy)=>[((cx/CW)*2-1)*tanH*camera.aspect, -((cy/CH)*2-1)*tanH];
+addEventListener('click',e=>{
+  if(sky.rm) return;
+  if(e.target.closest&&e.target.closest('a,button,input,label,.build,[data-lb],.ch,.idc,.lb,.menu')) return;
+  const w=toWorld(e.clientX,e.clientY); uni.uPulse.value.set(w[0],w[1]); uni.uPulseT.value=t;
+  if(window.__blip) window.__blip(520);
+});
+/* live part callouts that track the 3D quadcopter (hero, desktop) */
+const coWrap=document.getElementById('callouts');
+const coItems=coWrap?[...coWrap.querySelectorAll('.co')]:[], coLines=coWrap?[...coWrap.querySelectorAll('line')]:[], coDots=coWrap?[...coWrap.querySelectorAll('circle')]:[];
+const coAnch=[[0,.35,-.26],[0,-.17,.42],[.95,.16,.95],[-.34,-.42,0]].map(a=>new THREE.Vector3(a[0],a[1],a[2]));
+const v3=new THREE.Vector3(), c3=new THREE.Vector3();
+let coVis=0;
+function callouts(){
+  if(!coWrap) return;
+  const want=(!sky.mobile&&sky.scene==='quad')?Math.max(0,(cur.w[0]-.8)/.2)*Math.max(0,1-scrollY/(innerHeight*.4)):0;
+  coVis+=(want-coVis)*.12;
+  coWrap.style.opacity=coVis.toFixed(3);
+  if(coVis<.01) return;
+  c3.set(0,0,0).applyMatrix4(pts.matrixWorld).project(camera);
+  const cx=(c3.x*.5+.5)*CW, cy=(-c3.y*.5+.5)*CH;
+  coAnch.forEach((a,i)=>{
+    v3.copy(a).applyMatrix4(pts.matrixWorld).project(camera);
+    const x=(v3.x*.5+.5)*CW, y=(-v3.y*.5+.5)*CH;
+    let dx=x-cx, dy=y-cy; const L=Math.hypot(dx,dy)||1; dx/=L; dy/=L;
+    const right=dx>=0, ex=x+dx*46+(right?40:-40), ey=y+dy*38;
+    coLines[i].setAttribute('x1',x.toFixed(1)); coLines[i].setAttribute('y1',y.toFixed(1));
+    coLines[i].setAttribute('x2',ex.toFixed(1)); coLines[i].setAttribute('y2',ey.toFixed(1));
+    coDots[i].setAttribute('cx',x.toFixed(1)); coDots[i].setAttribute('cy',y.toFixed(1));
+    coItems[i].style.transform='translate('+(ex+(right?6:-6)).toFixed(1)+'px,'+(ey-12).toFixed(1)+'px)'+(right?'':' translateX(-100%)');
+  });
+}
+let CW=0, CH=0;
+function resize(){ const w=canvas.clientWidth||innerWidth, h=canvas.clientHeight||innerHeight; if(w===CW&&h===CH) return; CW=w; CH=h; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+document.documentElement.classList.add('gl-on');
+
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  const rm=sky.rm; if(!rm) t+=dt;
+  const ready=document.documentElement.classList.contains('ready');
+  const p=ready?(P[sky.scene]||P.quad):P.stars, mob=sky.mobile;
+  const k=rm?1:1-Math.exp(-dt*2.1), k2=rm?1:1-Math.exp(-dt*2.6);
+  for(let j=0;j<5;j++) cur.w[j]+=(p.w[j]-cur.w[j])*k;
+  const tx=mob?p.mx:p.x, ty=mob?p.my:p.y, ts=mob?p.ms:p.s, to=mob?p.mop:p.op;
+  // keep wide shapes inside narrow screens
+  const fit=Math.min(1, (camera.aspect/1.6)+.18);
+  cur.x+=(tx-cur.x)*k2; cur.y+=(ty-cur.y)*k2; cur.s+=(ts*(mob?1:fit)-cur.s)*k2; cur.rx+=(p.rx-cur.rx)*k2; cur.yawS+=(p.yaw-cur.yawS)*k2;
+  cur.op+=(to-cur.op)*(rm?1:1-Math.exp(-dt*1.4));
+  cur.tilt+=((sky.my||0)*.16-cur.tilt)*.05; cur.roll+=(-(sky.mx||0)*.12-cur.roll)*.05;
+  vel+=((sky.vel||0)-vel)*.12;
+  if(!rm) yaw+=dt*cur.yawS;
+  const bob=rm?0:Math.sin(t*1.3)*.05*cur.w[0];
+  pivot.position.set(cur.x,cur.y+bob,0); pivot.scale.setScalar(cur.s);
+  pivot.rotation.set(cur.rx+cur.tilt,0,cur.roll);
+  spin.rotation.y=yaw;
+  uni.uTime.value=t; uni.uW.value.set(cur.w[0],cur.w[1],cur.w[2],cur.w[3]); uni.uW4.value=cur.w[4]; uni.uVel.value=sky.fine?vel:0; uni.uOp.value=cur.op;
+  const live=!rm&&sky.fine&&(performance.now()-(sky.mt||0)<2500);
+  uni.uMouseOn.value+=((live?1:0)-uni.uMouseOn.value)*.08;
+  if(sky.mt){ const w=toWorld(((sky.mx||0)*.5+.5)*innerWidth,((sky.my||0)*.5+.5)*innerHeight); uni.uMouse.value.set(w[0],w[1]); }
+  renderer.render(scene,camera);
+  callouts();
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
